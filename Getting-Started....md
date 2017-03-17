@@ -6,7 +6,7 @@
 2. `cd openjdk-build`
 3. `./makejdk.sh` - If you want produce a tarball add `--destination <path/to/file>` or `-d <path/to/file>`. You can also specify the filename here. eg `./makejdk.sh -d /path/to/file/filename.tar.gz`.
 
-View all the options [here](https://github.com/breadbin/openjdk-build#got-docker)
+View all the options [here](https://github.com/AdoptOpenJDK/openjdk-build#got-docker)
 
 ## Example:
 
