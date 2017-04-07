@@ -1,16 +1,16 @@
 Welcome to the openjdk-build wiki!
 
-# General Information
+#General Information
 
 * [[Getting Started...]]
 * [[Other OpenJDK Build Efforts to integrate]]
 
-# Our Infrastructure
+#Our Infrastructure
 
 * [[ci.adoptopenjdk.net]] - Jenkins Master
 * [[Build Machines]]
 
-# Work In Progress (WIP) Documents:
+#Work In Progress (WIP) Documents:
 
 * [[[WIP] Administration]]
 * [[[WIP] Temporary admin access to build machines]]
