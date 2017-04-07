@@ -28,6 +28,8 @@ We have a reasonably large number of Linux-based machines whose administration m
 
 To ensure that these systems remain stable and secure we prefer to grant limited time access to people (and bots/processes) who need machine access for administering them, and keep the master secrets to a very small group of owners. The 'ownership' group tends to be people who are ultimately responsible for activity on those machines, i.e. through legal contract with their service provider / employer.
 
+Also see [[[WIP] Temporary admin access to build machines]]
+
 ## Other resources
 
 Other resources managed by the project, such as our domain name management, Slack channel accounts, etc. may have to be managed by password as they don't have a Github authentication integration.
