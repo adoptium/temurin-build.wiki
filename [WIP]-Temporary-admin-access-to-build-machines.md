@@ -9,16 +9,17 @@ To process your request we'll need a copy of the public SSH key you will be usin
 Owners can follow the following recipe to grant temporary admin access to a user.
 1. The user sends an owner their public key.
 1. The owner runs  
-    `$ ssh-keygen -s adoptopenjdk_ca -I <githubid> -n admin -V <duration> <users_key>.pub`  
+    `$ ssh-keygen -s adoptopenjdk_ca -I <githubid> -n admin -z <serial> -V <duration> <users_key>.pub`  
 where 
 `<githubid>` is the user's Github ID, this is required to identify the access in server logs  
+`<serial>` is a unique serial number for this signing, please use YYYYMMDDHHMM, e.g. `-z 201704171651`  
 `<duration>` is the length of time, e.g. `+1d` or `+1w` etc.  
 `<users_key>.pub` is the user's public ssh key
 1. Return the `<users_key>-cert.pub` to the user.  The user can ssh to the machine with this signed public key for the duration specified by the owner.
 
-TODO: Do we want to specify a -z serial number too to allow for early revocation?
+If necessary, certificates can be revoked before their natural expiry date.
 
-## Implemenation
+## Implementation
 
 There is a functional account on our machines called `admin` that has sudoers privileges, but cannot login directly.  This is set-up as described [here](https://mediatemple.net/community/products/dv/204643810/how-do-i-disable-ssh-login-for-the-root-user).
 
