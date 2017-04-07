@@ -2,7 +2,7 @@
 
 If you require administrative rights to our systems, please [open an issue](https://github.com/AdoptOpenJDK/openjdk-build/issues/new) stating why, and if approved an owner will grant you time-restricted access.
 
-To process your request we'll need a copy of the public SSH key you will be using to login, please make it reasonably strong.  Once we have returned your signed key you can ssh to the machine as usual as user `admin`, then use your sudo rights with care.
+To process your request we'll need a copy of the public SSH key you will be using to login, please make it reasonably strong.  Once we have returned your signed key you can ssh to the machine as user `admin`, then use your sudo rights with care.
 
 ### Granting temporary access to a user
 
