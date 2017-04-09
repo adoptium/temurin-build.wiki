@@ -11,19 +11,24 @@ Once we have returned your signed key you can use that identity to ssh into the 
 Owners can follow the following recipe to grant temporary admin access to a user.
 1. The user sends an owner their public key.
 1. The owner runs  
-    `$ ssh-keygen -s adoptopenjdk_ca -I <githubid>-#<pr> -n admin -z <serial> -V <duration> <users_key>.pub`  
+    `$ ssh-keygen -s adoptopenjdk_ca -I <githubid> -n admin -z <pr_number> -V <duration> <users_key>.pub`  
 where:  
-`<githubid>` is the user's Github ID, `<pr>` is the request issue number e.g. `-I tellison-#42`  
-`<serial>` is a unique serial number for this signing, please use YYYYMMDDHHMM, e.g. `-z 201704171651`  
+`<githubid>` is the user's Github ID, e.g. `-I tellison`  
+`<pr_number>` is the unique PR serial number for this signing request, e.g. `-z 51`  
 `<duration>` is the length of time, e.g. `+1d` or `+1w` etc.  
 `<users_key>.pub` is the user's public ssh key
 1. Return the `<users_key>-cert.pub` to the user.  The user can ssh to the machine with this signed public key for the duration specified by the owner.
 
-When the signed key is used, the github username and request id is used to identify the access in server logs.  If necessary, certificates can be revoked before their natural expiry date.
+When the signed key is used, the github username and request serial number is used to identify the access in server logs.  If necessary, certificates can be revoked before their natural expiry date.
 
 ## Implementation
 
-There is a functional account on our machines called `admin` that has sudoers privileges, but cannot login directly.  This is set-up as described [here](https://mediatemple.net/community/products/dv/204643810/how-do-i-disable-ssh-login-for-the-root-user).
+There is a functional account on our machines called `admin` that has sudoers privileges, but cannot login by password.  This is set-up as follows:
+1. `# adduser admin`
+1. use `# visudo` to add 'admin ALL=(ALL) ALL' to /etc/sudoers
+1. Disable password logins via ssh using `/etc/ssh/sshd-config` to specify   
+  `PasswordAuthentication no`
+1. `# restart ssh`
 
 We also have a Certificate Authority (CA) created as  
     `$ ssh-keygen -b 4096 -C "AdoptOpenJDK CA" -f adoptopenjdk_ca`
@@ -32,4 +37,4 @@ Our CA's public key is kept in the `openjdk-build/admin/access` [directory](http
 and our SSH servers are configured to trust it with this single line addition to `/etc/ssh/sshd_config`
 > TrustedUserCAKeys /etc/ssh/adoptopenjdk_ca.pub
 
-The private key is maintained by the owners and is not shared.
+The private key is maintained by the owners and is not shared.  The CA key pair is rotated on a regular basis.
