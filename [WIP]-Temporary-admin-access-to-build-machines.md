@@ -1,10 +1,11 @@
 ## Requesting temporary admin access
 
-If you require administrative rights to our systems, please [open an issue](https://github.com/AdoptOpenJDK/openjdk-build/issues/new) stating why, and if your request is approved an owner will grant you time-restricted access.
+If you require administrative rights to our systems, please [open an issue](https://github.com/AdoptOpenJDK/openjdk-build/issues/new) stating why, and if your request is approved an owner will grant you time-limited access.
 
-To process your request we'll need a copy of the public SSH key you will be using to login, please make it reasonably strong, e.g. RSA/2048 or better.  If you need help creating such a key ... you probably don't have the skills required to be granted admin access to the project's machines!
+To process your request we'll need a copy of the public SSH key for the identity you will be using to login, please make it reasonably strong, e.g. RSA/2048 or better.  If you need help creating such a key ... you probably don't have the skills required to be granted admin access to the project's machines!
 
-Once we have returned your signed key you can use that identity to ssh into the machine as user `admin`, then use your sudo rights with care.
+If your request is accepted we will sign your public key, and return the certificate to you as `<yourkey>-cert.pub`.  This is public information, and the certificate won't work without the corresponding private key.
+Copy the certificate we send you into your `.ssh` directory, and you can now use that identity to ssh into the machine as user `admin`, then use your sudo rights with care.
 
 ### Granting temporary access to a user
 
