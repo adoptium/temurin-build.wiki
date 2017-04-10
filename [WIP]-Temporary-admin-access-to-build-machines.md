@@ -23,18 +23,19 @@ When the signed key is used, the github username and request serial number is us
 
 ## Implementation
 
-There is a functional account on our machines called `admin` that has sudoers privileges, but cannot login by password.  This is set-up as follows:
-1. `# adduser admin`
-1. use `# visudo` to add 'admin ALL=(ALL) ALL' to /etc/sudoers
-1. Disable password logins via ssh using `/etc/ssh/sshd-config` to specify   
-  `PasswordAuthentication no`
-1. `# restart ssh`
-
-We also have a Certificate Authority (CA) created as  
+We have a Certificate Authority (CA) created as  
     `$ ssh-keygen -b 4096 -C "AdoptOpenJDK CA" -f adoptopenjdk_ca`
 
-Our CA's public key is kept in the `openjdk-build/admin/access` [directory](https://github.com/AdoptOpenJDK/openjdk-build/tree/master/admin/access),
-and our SSH servers are configured to trust it with this single line addition to `/etc/ssh/sshd_config`
-> TrustedUserCAKeys /etc/ssh/adoptopenjdk_ca.pub
+Our CA's public key is kept in the `openjdk-build/admin/access` [directory](https://github.com/AdoptOpenJDK/openjdk-build/tree/master/admin/access).  The corresponding private key is maintained by the owners and is not shared.  The CA key pair is rotated on a regular basis.
 
-The private key is maintained by the owners and is not shared.  The CA key pair is rotated on a regular basis.
+There is also an administrator's account on our machines called `admin` that has sudoers privileges.  This is set-up by `root` as follows:
+1. Copy the CA's public key (described above) into `/etc/ssh/adoptopenjdk_ca.pub`
+1. Create the functional account `# adduser admin`
+1. Use `# visudo -f /etc/sudoers.d/adoptopenjdk` to create a new file containing `admin ALL=(ALL) NOPASSWD:ALL`
+1. Disable password logins via ssh, and trust our signed keys using `/etc/ssh/sshd_config` to ensure   
+  `PasswordAuthentication no` and   
+   `TrustedUserCAKeys /etc/ssh/adoptopenjdk_ca.pub`
+1. Restart sshd
+
+
+
