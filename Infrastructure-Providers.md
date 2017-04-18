@@ -11,3 +11,8 @@ The AdoptOpenJDK Foundation's tier-2 infrastructure providers fill essential gap
 in architecture and operating system variations and shoulder some of the burden
 from the tier-1 providers, contributing to availability
 and speed in our CI system.
+
+|Provider|Description|
+|---|---|
+| <img src="https://www.linaro.org/app/images/press/linaro_300dpi_rgb.jpg" height="100# "> |   |
+|   |   |
