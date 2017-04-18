@@ -1,0 +1,13 @@
+The AdoptOpenJDK Foundation is proud to receive contributions from many companies, both in the form of monetary contributions in exchange for membership or in-kind contributions for required resources.
+
+### Tier-1 Providers
+The AdoptOpenJDK Foundation's tier-1 infrastructure providers contribute the largest
+share of infrastructure to the Node.js project. Without these companies,
+the project would not be able to provide the quality, speed and availability of
+test coverage that it does today.
+
+### Tier-2 Providers
+The AdoptOpenJDK Foundation's tier-2 infrastructure providers fill essential gaps
+in architecture and operating system variations and shoulder some of the burden
+from the tier-1 providers, contributing to availability
+and speed in our CI system.
