@@ -7,6 +7,7 @@ Welcome to the openjdk-build wiki!
 
 # Our Infrastructure
 
+* [[Infrastructure Providers]]
 * [[ci.adoptopenjdk.net]] - Jenkins Master
 * [[Build Machines]]
 
