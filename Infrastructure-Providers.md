@@ -15,4 +15,4 @@ and speed in our CI system.
 |Provider|Description|
 |---|---|
 | <a href="https://www.linaro.org/"><img src="https://www.linaro.org/app/images/press/linaro_300dpi_rgb.jpg" height="100# "></a> |   |
-| <a href="http://macstadium.com/"><img src="https://www.macstadium.com/content/uploads/2016/01/macstadium_logo_white-e1458604034395.png" height="100# "><a/> |   |
+| <a href="http://macstadium.com/"><img src="https://www.macstadium.com/content/uploads/2016/01/macstadium_logo_white-e1458604034395.png" height="100# "></a> |  |
