@@ -14,5 +14,6 @@ and speed in our CI system.
 
 |Provider|Description|
 |---|---|
-| <a href="https://www.linaro.org/"><img src="https://www.linaro.org/app/images/press/linaro_300dpi_rgb.jpg" height="100# "></a> |   |
+| <a href="https://www.packet.net//"><img src="https://www.shippable.com/assets/images/customers/packet.svg" height="100# "></a> |   |
 | <a href="http://macstadium.com/"><img src="https://public.3.basecamp.com/p/YFLnv1aUvvVhaJHsvKZ6Rmms/uploads/139730255/download/MacStadium_Logo.png?attachment=true" height="100# "></a> |  |
+| <a href="https://www.linaro.org/"><img src="https://www.linaro.org/app/images/press/linaro_300dpi_rgb.jpg" height="100# "></a> |   |
