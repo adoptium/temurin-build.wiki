@@ -15,5 +15,5 @@ and speed in our CI system.
 |Provider|Description|
 |:---:|---|
 | <a href="https://www.packet.net//"><img src="https://www.shippable.com/assets/images/customers/packet.svg" height="100# "></a> |   |
-| <a href="http://macstadium.com/"><img src="https://public.3.basecamp.com/p/YFLnv1aUvvVhaJHsvKZ6Rmms/uploads/139730255/download/MacStadium_Logo.png?attachment=true" height="100# "></a> |  |
+| <a href="http://macstadium.com/"><img src="https://public.3.basecamp.com/p/YFLnv1aUvvVhaJHsvKZ6Rmms/uploads/139730255/download/MacStadium_Logo.png?attachment=true" height="100# "></a> | MacStadium is the leading managed Mac hosting solution in the world offering individuals and organizations of all sizes to colocate and rent dedicated Mac servers and Mac private cloud environments hosted in data centers around the world. We’re an experienced, driven team of technology enthusiasts striving to provide the best Mac hosting experience to all users. |
 | <a href="https://www.linaro.org/"><img src="https://www.linaro.org/app/images/press/linaro_300dpi_rgb.jpg" height="100# "></a> |   |
