@@ -1,0 +1,75 @@
+# Client configuration for systems where the Nagios server doesn't have a directly connect to it (NAT'ed, Firewalled, etc) 
+## Client Side: 
+ Run commands as root or with sudo
+#### Ubuntu 14/16 - Install and configure client
+``` bash
+apt-get update && apt-get -y install nagios-plugins nagios-nrpe-server
+sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,78.47.239.96' /etc/nagios/nrpe.cfg
+service nagios-nrpe-server restart
+```
+#### RHEL 7 - Install and configure client
+``` bash
+cd /tmp && wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-9.noarch.rpm
+rpm -ivh epel-release-7-9.noarch.rpm && rm epel-release-7-9.noarch.rpm
+yum -y install nagios-plugins nagios-nrpe-server
+sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,78.47.239.96' /etc/nagios/nrpe.cfg
+systemctl start nrpe.service 
+systemctl enable nrpe.service
+```
+#### Configure the nagios user account
+``` bash
+chsh -s /bin/bash nagios
+passwd nagios
+su - nagios
+ssh-keygen -t rsa
+ssh-copy-id -i ~/.ssh/id_rsa.pub nagios@78.47.239.96
+```
+#### Ensure ssh connects to the Nagios server works without a password
+``` bash
+ssh nagios@78.47.239.96
+exit
+```
+#### Create a script to establish a reverse SSH tunnel
+``` bash
+vi ~/Nagios_RemoteTunnel.sh
+#### Change REMOTE_PORT ####
+#!/bin/bash
+# script to establish Reverse SSH Tunnel to the Nagios server
+# Workaround for clients where the Nagios server don't have a directly connect (NAT, Firewalled, etc) 
+#
+# Vars
+REMOTE_HOST="78.47.239.96"
+USER_NAME="nagios"
+REMOTE_PORT="222*"
+LOCAL_PORT="22"
+LOGIN_PORT="22"
+IDENTITY_KEY="~/.ssh/id_rsa"
+# Command
+Reverse_Tunnel="ssh -o StrictHostKeyChecking=no -f -n -N -R $REMOTE_PORT:127.0.0.1:$LOCAL_PORT $USER_NAME@$REMOTE_HOST -p $LOGIN_PORT -i $IDENTITY_KEY"
+# Running? if not start it
+pgrep -f -x "$Reverse_Tunnel" > /dev/null 2>&1 || $Reverse_Tunnel
+# Make the script executable
+chmod +x Nagios_RemoteTunnel.sh
+# Ensure its always running
+crontab -e
+* * * * * ~/Nagios_RemoteTunnel.sh
+```
+
+## Nagios Server Side:
+ Run commands as root 
+#### Test Reverse SSH Tunnel connection
+``` bash
+ssh-copy-id -i ~/.ssh/id_rsa.pub root@127.0.0.1 -p 222*
+ Test with Nagios
+/usr/local/nagios/libexec/check_by_ssh -H 127.0.0.1 -p 222* -n lh -s c1:c2:c3 -C uptime -C uptime -C uptime
+```
+#### Create a new configuration file for the new client machine
+``` bash
+cp ~/template.cfg  /usr/local/nagios/etc/servers/HOSTNAME.cfg
+sed 's/ReplaceHost/HOSTNAME/' -i /usr/local/nagios/etc/servers/HOSTNAME.cfg
+vi /usr/local/nagios/etc/servers/HOSTNAME.cfg
+```
+update alias and address as required
+ Restart nagios to reload config
+/etc/init.d/nagios restart
+ log into the web site and take a look
