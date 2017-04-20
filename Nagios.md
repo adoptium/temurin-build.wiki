@@ -4,7 +4,7 @@
 #### Ubuntu 14/16 - Install and configure client
 ``` bash
 apt-get update && apt-get -y install nagios-plugins nagios-nrpe-server
-sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,78.47.239.96' /etc/nagios/nrpe.cfg
+sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/nagios/nrpe.cfg
 service nagios-nrpe-server restart
 ```
 #### RHEL 7 - Install and configure client
@@ -12,7 +12,7 @@ service nagios-nrpe-server restart
 cd /tmp && wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-9.noarch.rpm
 rpm -ivh epel-release-7-9.noarch.rpm && rm epel-release-7-9.noarch.rpm
 yum -y install nagios-plugins nagios-nrpe-server
-sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,78.47.239.96' /etc/nagios/nrpe.cfg
+sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/nagios/nrpe.cfg
 systemctl start nrpe.service 
 systemctl enable nrpe.service
 ```
@@ -22,11 +22,11 @@ chsh -s /bin/bash nagios
 passwd nagios
 su - nagios
 ssh-keygen -t rsa
-ssh-copy-id -i ~/.ssh/id_rsa.pub nagios@78.47.239.96
+ssh-copy-id -i ~/.ssh/id_rsa.pub nagios@nagios.adoptopenjdk.net
 ```
 #### Ensure ssh connects to the Nagios server works without a password
 ``` bash
-ssh nagios@78.47.239.96
+ssh nagios@nagios.adoptopenjdk.net
 exit
 ```
 #### Create a script to establish a reverse SSH tunnel
@@ -38,7 +38,7 @@ vi ~/Nagios_RemoteTunnel.sh
 # Workaround for clients where the Nagios server don't have a directly connect (NAT, Firewalled, etc) 
 #
 # Vars
-REMOTE_HOST="78.47.239.96"
+REMOTE_HOST="nagios.adoptopenjdk.net"
 USER_NAME="nagios"
 REMOTE_PORT="222*"
 LOCAL_PORT="22"
