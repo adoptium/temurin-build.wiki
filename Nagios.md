@@ -1,4 +1,4 @@
-# Client configuration for systems where the Nagios server doesn't have a directly connect to it (NAT'ed, Firewalled, etc) 
+# Client configuration for systems where the Nagios server doesn't have a direct connection to it (NAT'ed, Firewalled, etc) 
 ## Client Side: 
  Run commands as root or with sudo
 #### Ubuntu 14/16 - Install and configure client
