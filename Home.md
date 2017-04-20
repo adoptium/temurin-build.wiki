@@ -10,6 +10,7 @@ Welcome to the openjdk-build wiki!
 * [[Infrastructure Providers]]
 * [[ci.adoptopenjdk.net]] - Jenkins Master
 * [[Build Machines]]
+* [[Nagios]]
 
 # Work In Progress (WIP) Documents:
 
