@@ -1,13 +1,22 @@
 # Client configuration for systems where the Nagios server doesn't have a direct connection to it (NAT'ed, Firewalled, etc) 
 ## Client Side: 
  Run commands as root or with sudo
-#### Ubuntu 14/16 - Install and configure client
+### Install and configure client:
+#### Ubuntu 14/16
 ``` bash
 apt-get update && apt-get -y install nagios-plugins nagios-nrpe-server
 sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/nagios/nrpe.cfg
 service nagios-nrpe-server restart
 ```
-#### RHEL 7 - Install and configure client
+#### RHEL 6 
+``` bash
+yum -y install http://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
+yum -y install nrpe nagios-plugins-users nagios-plugins-load nagios-plugins-swap nagios-plugins-disk nagios-plugins-procs
+sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/nagios/nrpe.cfg
+service nrpe restart
+chkconfig nrpe on
+```
+#### RHEL 7
 ``` bash
 cd /tmp && wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-9.noarch.rpm
 rpm -ivh epel-release-7-9.noarch.rpm && rm epel-release-7-9.noarch.rpm
@@ -48,19 +57,24 @@ IDENTITY_KEY="~/.ssh/id_rsa"
 Reverse_Tunnel="ssh -o StrictHostKeyChecking=no -f -n -N -R $REMOTE_PORT:127.0.0.1:$LOCAL_PORT $USER_NAME@$REMOTE_HOST -p $LOGIN_PORT -i $IDENTITY_KEY"
 # Running? if not start it
 pgrep -f -x "$Reverse_Tunnel" > /dev/null 2>&1 || $Reverse_Tunnel
-# Make the script executable
+```
+####  Make the script executable
+``` bash
 chmod +x Nagios_RemoteTunnel.sh
-# Ensure its always running
+```
+####  Ensure its always running
+```
 crontab -e
 * * * * * ~/Nagios_RemoteTunnel.sh
 ```
+
 
 ## Nagios Server Side:
  Run commands as root 
 #### Test Reverse SSH Tunnel connection
 ``` bash
 ssh-copy-id -i ~/.ssh/id_rsa.pub root@127.0.0.1 -p 222*
- Test with Nagios
+# Test with Nagios
 /usr/local/nagios/libexec/check_by_ssh -H 127.0.0.1 -p 222* -n lh -s c1:c2:c3 -C uptime -C uptime -C uptime
 ```
 #### Create a new configuration file for the new client machine
