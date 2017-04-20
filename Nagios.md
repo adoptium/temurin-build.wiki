@@ -73,17 +73,23 @@ crontab -e
  Run commands as root 
 #### Test Reverse SSH Tunnel connection
 ``` bash
-ssh-copy-id -i ~/.ssh/id_rsa.pub root@127.0.0.1 -p 222*
+# Change *PORTNUMBER* to the remote port number set above
+ssh-copy-id -i ~/.ssh/id_rsa.pub root@127.0.0.1 -p *PORTNUMBER*
 # Test with Nagios
-/usr/local/nagios/libexec/check_by_ssh -H 127.0.0.1 -p 222* -n lh -s c1:c2:c3 -C uptime -C uptime -C uptime
+/usr/local/nagios/libexec/check_by_ssh -H 127.0.0.1 -p *PORTNUMBER* -n lh -s c1:c2:c3 -C uptime -C uptime -C uptime
 ```
 #### Create a new configuration file for the new client machine
 ``` bash
-cp ~/template.cfg  /usr/local/nagios/etc/servers/HOSTNAME.cfg
-sed 's/ReplaceHost/HOSTNAME/' -i /usr/local/nagios/etc/servers/HOSTNAME.cfg
-vi /usr/local/nagios/etc/servers/HOSTNAME.cfg
+# Change *HOSTNAME* to the hostname of the client
+cp ~/template.cfg  /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
+sed 's/ReplaceHost/*HOSTNAME*/' -i /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
+# Manually update 'alias" and 'address' as required
+vi /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
 ```
-update alias and address as required
- Restart nagios to reload config
+
+#### Restart nagios to reload config
+``` bash
 /etc/init.d/nagios restart
- log into the web site and take a look
+````
+#### Log into the web site and take a look
+http://nagios.adoptopenjdk.net
