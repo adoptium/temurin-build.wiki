@@ -1,5 +1,4 @@
-# Client configuration for systems where the Nagios server doesn't have a direct connection to it (NAT'ed, Firewalled, etc) 
-## Client Side: 
+## Client Configuration: 
  Run commands as root or with sudo
 ### Install and configure client:
 #### Ubuntu 14/16
@@ -25,6 +24,22 @@ sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/n
 systemctl start nrpe.service 
 systemctl enable nrpe.service
 ```
+#### Mac OSX
+``` bash
+# If you haven't already done so, accept the xcode license agreement
+xcodebuild -license
+# Install homebrew
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+# Download and install the Nagios Mac OS X Agent
+cd /tmp
+curl -o macosx-nrpe-agent.tar.gz https://assets.nagios.com/downloads/nagiosxi/agents/macosx-nrpe-agent.tar.gz
+tar -zxvf macosx-nrpe-agent.tar.gz
+cd macosx
+sudo ./fullinstall
+# When prompted for "Allow from:" enter: nagios.adoptopenjdk.net
+```
+
 #### Configure the nagios user account
 ``` bash
 chsh -s /bin/bash nagios
