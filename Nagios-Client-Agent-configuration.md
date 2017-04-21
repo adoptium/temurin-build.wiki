@@ -41,6 +41,7 @@ sudo ./fullinstall
 nagios.adoptopenjdk.net
 ```
 * [[Additional steps for Firewalled or Nat'ed Nagios Clients]]
+* [[Clients that have ICMP Disabled]]
 
 ## Nagios Server Side:
  Run commands as root 
