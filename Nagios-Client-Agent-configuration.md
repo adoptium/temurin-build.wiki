@@ -37,7 +37,8 @@ curl -o macosx-nrpe-agent.tar.gz https://assets.nagios.com/downloads/nagiosxi/ag
 tar -zxvf macosx-nrpe-agent.tar.gz
 cd macosx
 sudo ./fullinstall
-# When prompted for "Allow from:" enter: nagios.adoptopenjdk.net
+# When prompted for "Allow from:" enter:
+nagios.adoptopenjdk.net
 ```
 * [[Additional steps for Firewalled or Nat'ed Nagios Clients]]
 
