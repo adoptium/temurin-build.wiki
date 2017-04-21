@@ -33,6 +33,39 @@ sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/n
 systemctl start nrpe.service 
 systemctl enable nrpe.service
 ```
+#### Fedora 24
+``` bash
+dnf -y install nagios-plugins nagios-nrpe
+sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/nagios/nrpe.cfg
+systemctl start nrpe.service 
+systemctl enable nrpe.service
+
+```
+
+#### OpenSuse 42
+``` bash
+zypper refresh && zypper -y install gcc make nagios-nrpe 
+cd /tmp && wget https://nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
+tar -zxvf nagios-plugins-2.2.1.tar.gz && cd nagios-plugins-2.2.1/
+./configure --build=ppc64le
+make
+make install
+zypper install xinetd
+cd /tmp && wget http://downloads.sourceforge.net/project/nagios/nrpe-2.x/nrpe-2.13/nrpe-2.13.tar.gz 
+tar -zxvf nrpe-2.13.tar.gz && cd nrpe-2.13
+./configure --build=ppc64le --disable-ssl
+make all
+make install-plugin
+make install-daemon
+make install-daemon-config
+vi /etc/xinetd.d/nrpe 
+replace the line 'only_from' with
+only_from       = 127.0.0.1,nagios.adoptopenjdk.net 
+service xinetd restart
+service nrpe start
+chkconfig nrpe on
+
+```
 #### Mac OSX
 ``` bash
 # If you haven't already done so, accept the xcode license agreement
