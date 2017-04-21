@@ -24,6 +24,15 @@ sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/n
 systemctl start nrpe.service 
 systemctl enable nrpe.service
 ```
+#### CentOS 7
+
+``` bash
+yum -y install epel-release
+yum -y install nagios-plugins nagios-nrpe
+sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/nagios/nrpe.cfg
+systemctl start nrpe.service 
+systemctl enable nrpe.service
+```
 #### Mac OSX
 ``` bash
 # If you haven't already done so, accept the xcode license agreement
