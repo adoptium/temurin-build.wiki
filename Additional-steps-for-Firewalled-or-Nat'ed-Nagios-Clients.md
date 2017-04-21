@@ -1,0 +1,1 @@
+## Additional steps are required for client machines where the Nagios server doesn't have direct access to them (NAT'ed, Firewalled, etc)
