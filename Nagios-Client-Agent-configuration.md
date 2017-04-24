@@ -44,7 +44,7 @@ systemctl enable nrpe.service
 
 #### OpenSuse 42
 ``` bash
-zypper refresh && zypper -y install gcc make nagios-nrpe 
+zypper refresh && zypper install gcc make nagios-nrpe 
 cd /tmp && wget https://nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
 tar -zxvf nagios-plugins-2.2.1.tar.gz && cd nagios-plugins-2.2.1/
 ./configure --build=ppc64le
@@ -59,12 +59,60 @@ make install-plugin
 make install-daemon
 make install-daemon-config
 vi /etc/xinetd.d/nrpe 
-replace the line 'only_from' with
+# Uncomment the line 'only_from' and replace it with
 only_from       = 127.0.0.1,nagios.adoptopenjdk.net 
 service xinetd restart
 service nrpe start
 chkconfig nrpe on
-
+```
+#### s390 RHEL 6/7
+``` bash
+yum -y install gcc glibc glibc-common openssl-devel perl
+cd /tmp && wget https://github.com/NagiosEnterprises/nrpe/archive/nrpe-2-15.tar.gz
+tar -zxvf nrpe-2-15.tar.gz && cd nrpe-nrpe-2-15
+useradd nagios
+./configure --enable-command-args
+make
+make install
+mkdir -p /usr/local/nagios/etc
+cp sample-config/nrpe.cfg /usr/local/nagios/etc
+yum -y install xinetd
+make install-xinetd
+vi /etc/xinetd.d/nrpe 
+# Replace the line 'only_from' with
+only_from       = 127.0.0.1,nagios.adoptopenjdk.net 
+echo "nrpe 5666/tcp" >> /etc/services
+service xinetd start
+cd /tmp
+wget https://www.nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
+tar zxvf nagios-plugins-2.2.1.tar.gz
+cd /tmp/nagios-plugins-2.2.1
+./configure --with-nagios-user=nagios --with-nagios-group=nagios
+make
+make install
+```
+#### s390 SLES 12 
+``` bash
+zypper refresh && zypper install gcc make nagios-nrpe 
+cd /tmp && wget https://nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
+tar -zxvf nagios-plugins-2.2.1.tar.gz && cd nagios-plugins-2.2.1/
+./configure 
+make
+make install
+zypper install xinetd
+cd /tmp && wget http://downloads.sourceforge.net/project/nagios/nrpe-2.x/nrpe-2.13/nrpe-2.13.tar.gz 
+tar -zxvf nrpe-2.13.tar.gz && cd nrpe-2.13
+./configure --disable-ssl
+make all
+make install-plugin
+make install-daemon
+make install-daemon-config
+vi /etc/xinetd.d/nrpe 
+# Uncomment the line 'only_from' and replace it with
+only_from       = 127.0.0.1,nagios.adoptopenjdk.net 
+service xinetd restart
+service nrpe start
+chkconfig nrpe on
 ```
 #### Mac OSX
 ``` bash
