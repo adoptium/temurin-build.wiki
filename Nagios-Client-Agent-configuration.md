@@ -53,7 +53,7 @@ cd /tmp && rm -rf nagios-plugins-2.2.1/ nagios-plugins-2.2.1.tar.gz
 ```
 #### CentOS 7 - ARM64
 ``` bash
-yum -y install epel-release
+yum -y install https://dl.fedoraproject.org/pub/epel/7/aarch64/e/epel-release-7-9.noarch.rpm
 yum -y install gcc glibc glibc-common openssl-devel perl libdbi fping qstat bind-utils nagios-common
 # Setup nagios user account
 chsh -s /bin/bash nagios
