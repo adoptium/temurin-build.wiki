@@ -20,7 +20,7 @@ mkdir -p /usr/local/nagios/ && ln -s /usr/lib/nagios/plugins /usr/local/nagios/l
 adduser nagios --shell /bin/bash --disabled-password --gecos ""
 su - nagios
 install -d -m 0700 ~/.ssh && touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
-vi authorized_keys
+vi ~/.ssh/authorized_keys
 # Copy/Paste the key
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLCl3cMafCiSK76iiT3kktL55QN/Cx2Ub0HT8wnJtw0bNn00KP+k+2u7DLF8OSI6v8MESgXIy6EDaSS7I+/sGV8xn0GLWWTSU8eUJ9DK5U0MWuvYM7kBl2z8s9VcW2rnZziSJcdBvgT60TWS3QEAZG78XM2E/h3iTR1UpbaCcECnsztbMyc9iwySLuN8u1p+D/KFlfvi8jm5Jn87WKH8PbEO9KU45PkukdQ14xk7h4xzDmWHc7cZweK8NvpSmLu5Ql0OB8bdmU6n876r0oNa2BvGucQZvkdd4UoaWkLDQ/4EPqQUfPvAJxbmXeQDo8SzE6J/a283aU92McNVwpcTVF nagios@Ubuntu-1604-xenial-64-minimal
 # All plugins will be installed here: /usr/lib/nagios/plugins with symlink to: /usr/local/nagios/libexec/
@@ -43,7 +43,7 @@ yum -y install nagios-common nagios-plugins gcc glibc glibc-common openssl-devel
 chsh -s /bin/bash nagios
 su - nagios
 install -d -m 0700 ~/.ssh && touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
-vi authorized_keys
+vi ~/.ssh/authorized_keys
 # Copy/Paste the key
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLCl3cMafCiSK76iiT3kktL55QN/Cx2Ub0HT8wnJtw0bNn00KP+k+2u7DLF8OSI6v8MESgXIy6EDaSS7I+/sGV8xn0GLWWTSU8eUJ9DK5U0MWuvYM7kBl2z8s9VcW2rnZziSJcdBvgT60TWS3QEAZG78XM2E/h3iTR1UpbaCcECnsztbMyc9iwySLuN8u1p+D/KFlfvi8jm5Jn87WKH8PbEO9KU45PkukdQ14xk7h4xzDmWHc7cZweK8NvpSmLu5Ql0OB8bdmU6n876r0oNa2BvGucQZvkdd4UoaWkLDQ/4EPqQUfPvAJxbmXeQDo8SzE6J/a283aU92McNVwpcTVF nagios@Ubuntu-1604-xenial-64-minimal
 # Downloading and compile the plugin tools
@@ -63,7 +63,7 @@ yum -y install gcc glibc glibc-common openssl-devel perl libdbi fping qstat bind
 chsh -s /bin/bash nagios
 su - nagios
 install -d -m 0700 ~/.ssh && touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
-vi authorized_keys
+vi ~/.ssh/authorized_keys
 # Copy/Paste the key
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLCl3cMafCiSK76iiT3kktL55QN/Cx2Ub0HT8wnJtw0bNn00KP+k+2u7DLF8OSI6v8MESgXIy6EDaSS7I+/sGV8xn0GLWWTSU8eUJ9DK5U0MWuvYM7kBl2z8s9VcW2rnZziSJcdBvgT60TWS3QEAZG78XM2E/h3iTR1UpbaCcECnsztbMyc9iwySLuN8u1p+D/KFlfvi8jm5Jn87WKH8PbEO9KU45PkukdQ14xk7h4xzDmWHc7cZweK8NvpSmLu5Ql0OB8bdmU6n876r0oNa2BvGucQZvkdd4UoaWkLDQ/4EPqQUfPvAJxbmXeQDo8SzE6J/a283aU92McNVwpcTVF nagios@Ubuntu-1604-xenial-64-minimal
 # Downloading and install the plugin tools
