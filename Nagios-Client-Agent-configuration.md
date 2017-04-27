@@ -25,17 +25,20 @@ vi authorized_keys
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLCl3cMafCiSK76iiT3kktL55QN/Cx2Ub0HT8wnJtw0bNn00KP+k+2u7DLF8OSI6v8MESgXIy6EDaSS7I+/sGV8xn0GLWWTSU8eUJ9DK5U0MWuvYM7kBl2z8s9VcW2rnZziSJcdBvgT60TWS3QEAZG78XM2E/h3iTR1UpbaCcECnsztbMyc9iwySLuN8u1p+D/KFlfvi8jm5Jn87WKH8PbEO9KU45PkukdQ14xk7h4xzDmWHc7cZweK8NvpSmLu5Ql0OB8bdmU6n876r0oNa2BvGucQZvkdd4UoaWkLDQ/4EPqQUfPvAJxbmXeQDo8SzE6J/a283aU92McNVwpcTVF nagios@Ubuntu-1604-xenial-64-minimal
 # All plugins will be installed here: /usr/lib/nagios/plugins with symlink to: /usr/local/nagios/libexec/
 ```
-#### CentOS 7, RHEL 6, RHEL 7 - x86 & s390
+#### CentOS 7, RHEL 6, RHEL 7, Fedora 24, OpenSuSE 42, SLES 12 - x86 & s390 & ppc64le
 ``` bash
 # CentOS 7: 
 yum -y install epel-release
-# RHEL 7: 
+# RHEL 7, Fedora 24: 
 yum -y install http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-9.noarch.rpm
 # RHEL 6: 
 yum -y install http://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
+# OpenSuSE 42, SLES 12:
+zypper refresh && zypper install gcc make perl fping bind-utils
 
-# All
+# All expect OpenSuSE & SLES
 yum -y install nagios-common nagios-plugins gcc glibc glibc-common openssl-devel perl libdbi fping qstat bind-utils
+
 # Setup nagios user account
 chsh -s /bin/bash nagios
 su - nagios
@@ -47,67 +50,10 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLCl3cMafCiSK76iiT3kktL55QN/Cx2Ub0HT8wnJtw
 cd /tmp && wget https://nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
 tar -zxvf nagios-plugins-2.2.1.tar.gz && cd nagios-plugins-2.2.1/
 ./configure --prefix=/usr/local/nagios
+# For ppc64le systems, add --build=ppc64le
 make && make install
 cd /tmp && rm -rf nagios-plugins-2.2.1/ nagios-plugins-2.2.1.tar.gz
 # All plugins will be located here: /usr/local/nagios/libexec/
-```
-#### Fedora 24
-``` bash
-**NEED TO CONFIRM**
-dnf -y install nagios-plugins nagios-nrpe
-sed -i '/allowed_hosts/c\allowed_hosts=127.0.0.1,nagios.adoptopenjdk.net' /etc/nagios/nrpe.cfg
-systemctl start nrpe.service 
-systemctl enable nrpe.service
-
-```
-
-#### OpenSuse 42
-``` bash
-**NEED TO CONFIRM**
-zypper refresh && zypper install gcc make nagios-nrpe 
-cd /tmp && wget https://nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
-tar -zxvf nagios-plugins-2.2.1.tar.gz && cd nagios-plugins-2.2.1/
-./configure --build=ppc64le
-make
-make install
-zypper install xinetd
-cd /tmp && wget http://downloads.sourceforge.net/project/nagios/nrpe-2.x/nrpe-2.13/nrpe-2.13.tar.gz 
-tar -zxvf nrpe-2.13.tar.gz && cd nrpe-2.13
-./configure --build=ppc64le --disable-ssl
-make all
-make install-plugin
-make install-daemon
-make install-daemon-config
-vi /etc/xinetd.d/nrpe 
-# Uncomment the line 'only_from' and replace it with
-only_from       = 127.0.0.1,nagios.adoptopenjdk.net 
-service xinetd restart
-service nrpe start
-chkconfig nrpe on
-```
-#### s390 SLES 12 
-``` bash
-**NEED TO CONFIRM**
-zypper refresh && zypper install gcc make nagios-nrpe 
-cd /tmp && wget https://nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
-tar -zxvf nagios-plugins-2.2.1.tar.gz && cd nagios-plugins-2.2.1/
-./configure 
-make
-make install
-zypper install xinetd
-cd /tmp && wget http://downloads.sourceforge.net/project/nagios/nrpe-2.x/nrpe-2.13/nrpe-2.13.tar.gz 
-tar -zxvf nrpe-2.13.tar.gz && cd nrpe-2.13
-./configure --disable-ssl
-make all
-make install-plugin
-make install-daemon
-make install-daemon-config
-vi /etc/xinetd.d/nrpe 
-# Uncomment the line 'only_from' and replace it with
-only_from       = 127.0.0.1,nagios.adoptopenjdk.net 
-service xinetd restart
-service nrpe start
-chkconfig nrpe on
 ```
 #### CentOS 7 - ARM64
 ``` bash
@@ -147,19 +93,27 @@ nagios.adoptopenjdk.net
 * [[Clients that have ICMP Disabled]]
 
 ## Nagios Server Side:
- Run commands as root 
-
+#### Test password-less key based authentication to the client machine 
+``` bash
+su - nagios
+# Change *HOSTNAME* to the hostname of the client
+ssh nagios@*HOSTNAME*
+```
 #### Create a configuration file for the new client machine
 ``` bash
 # Change *HOSTNAME* to the hostname of the client
 cp ~/template.cfg  /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
-sed 's/ReplaceHost/*HOSTNAME*/' -i /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
-# Manually update 'alias" and 'address' as required
+sed 's/ReplaceHostName/*HOSTNAME*/' -i /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
+# Manually update 'alias" and 'address' fields 
+# Optional update icon fields
 vi /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
 ```
 
 #### Restart nagios to reload config
 ``` bash
+# Run Preflight checks to ensure everything is good
+~/pre-flight.sh
+# If all is good restart nagios
 /etc/init.d/nagios restart
 ````
 #### Log into the web site and take a look
