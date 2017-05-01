@@ -111,7 +111,7 @@ sed 's/ReplaceHostName/*HOSTNAME*/' -i /usr/local/nagios/etc/servers/*HOSTNAME*.
 vi /usr/local/nagios/etc/servers/*HOSTNAME*.cfg
 ```
 
-* [[Monitoring additional servers]]
+* [[Monitoring Additional Services]]
 
 #### Restart nagios to reload config
 ``` bash
