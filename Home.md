@@ -7,7 +7,7 @@ Welcome to the openjdk-build wiki!
 
 # Our Infrastructure
 
-* [Infrastructure Providers | https://adoptopenjdk.net/sponsors.html]
+* [https://adoptopenjdk.net/sponsors.html | Infrastructure Providers]
 * [[ci.adoptopenjdk.net]] - Jenkins Master
 * [[Build Machines]]
 * [[Nagios Client Agent configuration]]
