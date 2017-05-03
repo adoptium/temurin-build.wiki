@@ -30,3 +30,15 @@ define service{
         }
 ```
 
+##### RHEL/CentOS/Fedora - YUM
+``` bash
+# Specify the *USERNAME* to login as and which ssh key to use
+# Ensure the key has been added to the Nagios server
+define service{
+        use                             generic-service
+        host_name                       build-linaro-armv8-centos7-1
+        service_description             Updates Required - YUM
+        check_command                   check_ssh_yum!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
+        notifications_enabled   0
+        }
+```
