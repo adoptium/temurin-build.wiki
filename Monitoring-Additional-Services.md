@@ -35,10 +35,10 @@ define service{
 # Download [check_yum.py](https://github.com/HariSekhon/nagios-plugins/blob/master/check_yum.py) to the machine in its plugin folder /usr/local/nagios/libexec.
 # Rename it to check_yum and make it executable (chmod +x check_yum)
 # Specify the *USERNAME* to login as and which ssh key to use
-# Ensure the key has been added to the Nagios server
+# Ensure the key has been added to the Nagios server and the nagio user has access to it
 define service{
         use                             generic-service
-        host_name                       build-linaro-armv8-centos7-1
+        host_name                       HOSTNAME
         service_description             Updates Required - YUM
         check_command                   check_ssh_yum!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
         notifications_enabled   0
