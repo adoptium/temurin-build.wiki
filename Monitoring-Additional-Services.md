@@ -32,6 +32,8 @@ define service{
 
 ##### RHEL/CentOS/Fedora - YUM
 ``` bash
+# Download [check_yum.py](https://github.com/HariSekhon/nagios-plugins/blob/master/check_yum.py) to the machine in its plugin folder /usr/local/nagios/libexec.
+# Rename it to check_yum and make it executable (chmod +x check_yum)
 # Specify the *USERNAME* to login as and which ssh key to use
 # Ensure the key has been added to the Nagios server
 define service{
