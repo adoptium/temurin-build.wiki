@@ -19,7 +19,7 @@ define service {
         }
 ```
 
-##### Ubuntu's apt-get
+##### apt-get
 ``` bash
 define service{
         use                             generic-service
@@ -30,7 +30,7 @@ define service{
         }
 ```
 
-##### RHEL/CentOS/Fedora - YUM
+##### YUM
 ``` bash
 # Download [check_yum.py](https://github.com/HariSekhon/nagios-plugins/blob/master/check_yum.py) to the machine in its plugin folder /usr/local/nagios/libexec.
 # Rename it to check_yum and make it executable by nagios (chmod +x check_yum)
@@ -44,7 +44,7 @@ define service{
         notifications_enabled   0
         }
 ```
-##### RHEL/CentOS/Fedora - DNF
+##### DNF
 ``` bash
 # Requires that ruby is installed on the machine
 # Download [check_dnf.rb](https://github.com/nikkolasg/check_dnf/blob/master/check_dnf.rb) to the machine in its plugin folder /usr/local/nagios/libexec.
@@ -56,6 +56,19 @@ define service{
         host_name                       HOSTNAME
         service_description             Updates Required - DNF
         check_command                   check_ssh_dnf!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
+        notifications_enabled   0
+        }
+```
+##### Zypper
+# Download [check_zypper.sh](https://github.com/teamix/monitoring-plugins/blob/master/check_zypper.sh) to the machine in its plugin folder /usr/local/nagios/libexec.
+# Rename it to check_zypper and make it executable by nagios (chmod +x check_dnf)
+# Specify the *USERNAME* to login as and which ssh key to use
+# Ensure the key has been added to the Nagios server and the nagio user has access to it
+define service{
+        use                             generic-service
+        host_name                       HOSTNAME
+        service_description             Updates Required - zypper
+        check_command                   check_ssh_zypper!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
         notifications_enabled   0
         }
 ```
