@@ -113,7 +113,7 @@ if [[ $MAC_sec -gt 0 ]] ; then
         echo "SW_Updates CRITICAL: "$MAC_needed "packages available for upgrade ("$MAC_sec" critical updates)"
         exit 2
 fi
-if [[ $zypper_needed -gt 0 ]] ; then
+if [[ $MAC_needed -gt 0 ]] ; then
         echo "SW_Updates WARNING: "$MAC_needed "packages available for upgrade"
         exit 1
 fi
