@@ -99,3 +99,25 @@ define service{
         notifications_enabled   0
         }
 ```
+
+##### softwareupdate - MAC
+``` bash
+# Create a new file check_sw_up in the machine in its plugin folder /usr/local/nagios/libexec.
+# Make it executable by nagios (chmod +x check_sw_up)
+#!/bin/bash
+# Test for patches required
+MAC_sec=`/usr/sbin/softwareupdate -l | grep "*" | grep -i Security | wc -l`
+MAC_needed=`/usr/sbin/softwareupdate -l | grep "*" | wc -l`
+
+if [[ $MAC_sec -gt 0 ]] ; then
+        echo "SW_Updates CRITICAL: "$MAC_needed "packages available for upgrade ("$MAC_sec" critical updates)"
+        exit 2
+fi
+if [[ $zypper_needed -gt 0 ]] ; then
+        echo "SW_Updates WARNING: "$MAC_needed "packages available for upgrade"
+        exit 1
+fi
+
+echo "SW_Updates OK: No updates available"
+exit 0
+```
