@@ -120,4 +120,15 @@ fi
 
 echo "SW_Updates OK: No updates available"
 exit 0
+# Ensure the following command is enabled in /usr/local/nagios/etc/nrpe.cfg.d/common.cfg
+command[check_sw_up]=/usr/local/nagios/libexec/check_sw_up
+
+define service{
+        use                             local-service
+        host_name                       HOSTNAME
+        service_description             Updates Required - softwareupdate
+        check_command                   remote_check_sw_up_mac
+        notifications_enabled   0
+        }
+
 ```
