@@ -31,11 +31,11 @@ define service{
 ```
 
 ##### YUM
+###### Download [check_yum.py](https://github.com/HariSekhon/nagios-plugins/blob/master/check_yum.py) to the machine in its plugin folder /usr/local/nagios/libexec.
+###### Rename it to check_yum and make it executable by nagios (chmod +x check_yum)
+###### Specify the *USERNAME* to login as and which ssh key to use
+###### Ensure the key has been added to the Nagios server and the nagio user has access to it
 ``` bash
-# Download [check_yum.py](https://github.com/HariSekhon/nagios-plugins/blob/master/check_yum.py) to the machine in its plugin folder /usr/local/nagios/libexec.
-# Rename it to check_yum and make it executable by nagios (chmod +x check_yum)
-# Specify the *USERNAME* to login as and which ssh key to use
-# Ensure the key has been added to the Nagios server and the nagio user has access to it
 define service{
         use                             generic-service
         host_name                       HOSTNAME
@@ -45,12 +45,12 @@ define service{
         }
 ```
 ##### DNF
+###### Requires that ruby is installed on the machine
+###### Download [check_dnf.rb](https://github.com/nikkolasg/check_dnf/blob/master/check_dnf.rb) to the machine in its plugin folder /usr/local/nagios/libexec.
+###### Rename it to check_dnf and make it executable by nagios (chmod +x check_dnf)
+###### Specify the *USERNAME* to login as and which ssh key to use
+###### Ensure the key has been added to the Nagios server and the nagio user has access to it
 ``` bash
-# Requires that ruby is installed on the machine
-# Download [check_dnf.rb](https://github.com/nikkolasg/check_dnf/blob/master/check_dnf.rb) to the machine in its plugin folder /usr/local/nagios/libexec.
-# Rename it to check_dnf and make it executable by nagios (chmod +x check_dnf)
-# Specify the *USERNAME* to login as and which ssh key to use
-# Ensure the key has been added to the Nagios server and the nagio user has access to it
 define service{
         use                             generic-service
         host_name                       HOSTNAME
@@ -60,9 +60,9 @@ define service{
         }
 ```
 ##### Zypper
+###### Create a new file check_zypper in the machine in its plugin folder /usr/local/nagios/libexec.
+###### Make it executable by nagios (chmod +x check_dnf)
 ``` bash
-# Create a new file check_zypper in the machine in its plugin folder /usr/local/nagios/libexec.
-# Make it executable by nagios (chmod +x check_dnf)
 #!/bin/bash
 # Test for zypper
 if [ ! -x /usr/bin/zypper ] ; then
@@ -88,9 +88,9 @@ echo "Zypper OK - No updates available"
 exit 0
 ```
 
+###### Specify the *USERNAME* to login as and which ssh key to use
+###### Ensure the key has been added to the Nagios server and the nagio user has access to it
 ``` bash
-# Specify the *USERNAME* to login as and which ssh key to use
-# Ensure the key has been added to the Nagios server and the nagio user has access to it
 define service{
         use                             generic-service
         host_name                       HOSTNAME
@@ -101,28 +101,33 @@ define service{
 ```
 
 ##### softwareupdate - MAC
+###### Create a new file check_sw_up in the machine in its plugin folder /usr/local/nagios/libexec.
+###### Make it executable by nagios (chmod +x check_sw_up)
 ``` bash
-# Create a new file check_sw_up in the machine in its plugin folder /usr/local/nagios/libexec.
-# Make it executable by nagios (chmod +x check_sw_up)
 #!/bin/bash
-# Test for patches required
-MAC_sec=`/usr/sbin/softwareupdate -l | grep "*" | grep -i Security | wc -l`
-MAC_needed=`/usr/sbin/softwareupdate -l | grep "*" | wc -l`
-
+# Check if any patches are required
+/usr/sbin/softwareupdate -l > /tmp/check_sw_up.tmp
+# Test if any are Security patches or just normal patches
+MAC_sec=`cat /tmp/check_sw_up.tmp | grep "*" | grep -i Security | wc -l`
+MAC_needed=`cat /tmp/check_sw_up.tmp | grep "*" | wc -l`
+#
 if [[ $MAC_sec -gt 0 ]] ; then
         echo "SW_Updates CRITICAL: "$MAC_needed "packages available for upgrade ("$MAC_sec" critical updates)"
+        rm /tmp/check_sw_up.tmp
         exit 2
 fi
 if [[ $MAC_needed -gt 0 ]] ; then
         echo "SW_Updates WARNING: "$MAC_needed "packages available for upgrade"
+        rm /tmp/check_sw_up.tmp
         exit 1
 fi
-
+#
 echo "SW_Updates OK: No updates available"
+rm /tmp/check_sw_up.tmp
 exit 0
-# Ensure the following command is enabled in /usr/local/nagios/etc/nrpe.cfg.d/common.cfg
-command[check_sw_up]=/usr/local/nagios/libexec/check_sw_up
+```
 
+``` bash
 define service{
         use                             local-service
         host_name                       HOSTNAME
@@ -130,5 +135,4 @@ define service{
         check_command                   remote_check_sw_up_mac
         notifications_enabled   0
         }
-
 ```
