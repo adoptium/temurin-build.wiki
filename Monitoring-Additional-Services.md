@@ -39,6 +39,7 @@ define service{
 define service{
         use                             generic-service
         host_name                       HOSTNAME
+        check_period			once-a-day-at-8
         service_description             Updates Required - YUM
         check_command                   check_ssh_yum!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
         notifications_enabled   0
@@ -54,6 +55,7 @@ define service{
 define service{
         use                             generic-service
         host_name                       HOSTNAME
+        check_period			once-a-day-at-8
         service_description             Updates Required - DNF
         check_command                   check_ssh_dnf!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
         notifications_enabled   0
@@ -94,6 +96,7 @@ exit 0
 define service{
         use                             generic-service
         host_name                       HOSTNAME
+        check_period			once-a-day-at-8
         service_description             Updates Required - zypper
         check_command                   check_ssh_zypper!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
         notifications_enabled   0
@@ -131,6 +134,7 @@ exit 0
 define service{
         use                             local-service
         host_name                       HOSTNAME
+        check_period			once-a-day-at-8
         service_description             Updates Required - softwareupdate
         check_command                   remote_check_sw_up_mac
         notifications_enabled   0
