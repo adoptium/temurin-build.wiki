@@ -8,6 +8,12 @@ The following information is provided to be as open as possible about the admini
 
 # Infrastructure
 
+## Password Management
+
+> Principle : We will use industry tools and techniques for password management
+
+We use LastPass to hold shared passwords.  If you need access to a particular password then you can ask on the [Slack Channel](https://adoptopenjdk.slack.com) or [Mailing List](http://mail.openjdk.java.net/mailman/listinfo/adoption-discuss).
+
 ## Github
 
 Our code, tests, build pipeline, and website are backed by Github.  Therefore a large number of resources are protected by a user's Github identity, and their role in the [AdoptOpenJDK organization](https://github.com/AdoptOpenJDK).
