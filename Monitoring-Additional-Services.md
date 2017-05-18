@@ -32,8 +32,44 @@ define service{
 
 ##### YUM
 ###### Ensure the yum Security plugin is installed - 'yum install yum-security' (RHEL5) or 'yum install yum-plugin-security' (RHEL6)
-###### Download [check_yum.py](https://github.com/HariSekhon/nagios-plugins/blob/master/check_yum.py) to the machine in its plugin folder /usr/local/nagios/libexec.
-###### Rename it to check_yum and make it executable by nagios (chmod +x check_yum)
+###### Edit the sudoers file and add nagios to use yum while restricting it to ARGs for check-update only.
+``` bash
+nagios ALL = NOPASSWD: /usr/bin/yum --security check-update
+```
+###### Create a new file check_yum in the machine in its plugin folder /usr/local/nagios/libexec.
+###### Make it executable by nagios (chmod +x check_yum)
+``` bash
+#!/bin/bash
+# Test for yum
+if [ ! -x /usr/bin/yum ] ; then
+        echo 'yum CRITICAL - Zypper not found!'
+        exit 2
+fi
+# Test for patches required
+/usr/bin/yum --security check-update 2> /dev/null > /tmp/nagios_yum.tmp
+yum_sec=`cat /tmp/nagios_yum.tmp | grep 'package(s)' | awk '{print $1}' `
+yum_needed=`cat /tmp/nagios_yum.tmp | grep 'package(s)' | sed 's/.*out of //' | awk '{print $1}'`
+
+if [[ $yum_needed = "" ]] ; then
+	yum_needed=`cat /tmp/nagios_yum.tmp | grep 'packages' | sed 's/.*; //' | awk '{print $1}'`
+fi
+if [[ $yum_sec -gt 0 ]] ; then
+        echo "yum CRITICAL: "$yum_needed "packages available for upgrade ("$yum_sec "critical updates)"
+	rm /tmp/nagios_yum.tmp
+        exit 2
+fi
+if [[ $yum_needed -gt 0 ]] ; then
+        echo "yum WARNING: "$yum_needed "packages available for upgrade"
+	rm /tmp/nagios_yum.tmp
+        exit 1
+fi
+
+echo "yum OK - No updates available"
+rm /tmp/nagios_yum.tmp
+exit 0
+
+```
+###### 
 ``` bash
 define service{
         use                             generic-service
@@ -62,7 +98,7 @@ define service{
 ```
 ##### Zypper
 ###### Create a new file check_zypper in the machine in its plugin folder /usr/local/nagios/libexec.
-###### Make it executable by nagios (chmod +x check_dnf)
+###### Make it executable by nagios (chmod +x check_zypper)
 ``` bash
 #!/bin/bash
 # Test for zypper
