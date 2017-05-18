@@ -34,15 +34,13 @@ define service{
 ###### Ensure the yum Security plugin is installed - 'yum install yum-security' (RHEL5) or 'yum install yum-plugin-security' (RHEL6)
 ###### Download [check_yum.py](https://github.com/HariSekhon/nagios-plugins/blob/master/check_yum.py) to the machine in its plugin folder /usr/local/nagios/libexec.
 ###### Rename it to check_yum and make it executable by nagios (chmod +x check_yum)
-###### Specify the *USERNAME* to login as and which ssh key to use
-###### Ensure the key has been added to the Nagios server and the nagio user has access to it
 ``` bash
 define service{
         use                             generic-service
         host_name                       HOSTNAME
-        check_period			once-a-day-at-8
+        check_period                    once-a-day-at-8
         service_description             Updates Required - YUM
-        check_command                   check_ssh_yum!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
+        check_command                   check_by_ssh!/usr/local/nagios/libexec/check_yum
         notifications_enabled   0
         }
 ```
