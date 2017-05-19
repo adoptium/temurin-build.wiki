@@ -52,7 +52,8 @@ cd /tmp && wget https://nagios-plugins.org/download/nagios-plugins-2.2.1.tar.gz
 tar -zxvf nagios-plugins-2.2.1.tar.gz && cd nagios-plugins-2.2.1/
 ./configure --prefix=/usr/local/nagios
 # For ppc64le systems, add --build=ppc64le
-make && make install
+make
+make install
 cd /tmp && rm -rf nagios-plugins-2.2.1/ nagios-plugins-2.2.1.tar.gz
 # Install addon plugin for check_mem
 cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/justintime/nagios-plugins/master/check_mem/check_mem.pl && mv check_mem.pl check_mem && chmod +x check_mem
