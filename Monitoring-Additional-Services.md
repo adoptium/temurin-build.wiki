@@ -175,3 +175,26 @@ define service{
         notifications_enabled   0
         }
 ```
+##### Account Passwd Expiry
+###### Edit the sudoers file and allow nagios to execute the chage command
+``` bash
+nagios ALL = NOPASSWD: /usr/bin/chage -l * 
+```
+###### Download and configure plugin
+``` bash
+# Ubuntu extra packages required: apt-get install libmonitoring-plugin-perl libnagios-object-perl libnagios-plugin-perl
+cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/elio78/nagios/master/check_passwd_expiration.pl && mv check_passwd_expiration.pl check_passwd && chmod +x check_passwd
+# Test
+su - nagios
+/usr/local/nagios/libexec/check_passwd
+```
+
+``` bash
+define service{
+        use                             generic-service
+        host_name                       HOSTNAME
+        check_period			once-a-day-at-8
+        service_description             Passwd Expiry
+        check_command                   check_by_ssh!/usr/local/nagios/libexec/check_passwd -w 14 -c 3
+        }
+```
