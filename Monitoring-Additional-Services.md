@@ -182,7 +182,23 @@ nagios ALL = NOPASSWD: /usr/bin/chage -l *
 ```
 ###### Download and configure plugin
 ``` bash
-# Ubuntu extra packages required: apt-get install libmonitoring-plugin-perl libnagios-object-perl libnagios-plugin-perl
+# Ubuntu: 
+apt-get install libmonitoring-plugin-perl libnagios-object-perl libnagios-plugin-perl
+cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/elio78/nagios/master/check_passwd_expiration.pl && mv check_passwd_expiration.pl check_passwd && chmod +x check_passwd
+# Test
+su - nagios
+/usr/local/nagios/libexec/check_passwd
+```
+``` bash
+# CentOS:
+yum -y install perl-Nagios-Plugin
+# Edit the sudoers file and comment out "Defaults    requiretty"
+vi /usr/local/nagios/libexec/check_passwd
+# replace line 1 with 
+#!/usr/bin/perl -w
+no warnings;
+no warnings 'all';
+
 cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/elio78/nagios/master/check_passwd_expiration.pl && mv check_passwd_expiration.pl check_passwd && chmod +x check_passwd
 # Test
 su - nagios
