@@ -42,7 +42,7 @@ nagios ALL = NOPASSWD: /usr/bin/yum --security check-update
 #!/bin/bash
 # Test for yum
 if [ ! -x /usr/bin/yum ] ; then
-        echo 'yum CRITICAL - Zypper not found!'
+        echo 'yum CRITICAL - Yum not found!'
         exit 2
 fi
 # Test for patches required
