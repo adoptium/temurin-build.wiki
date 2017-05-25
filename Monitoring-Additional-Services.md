@@ -34,7 +34,7 @@ define service{
 
 ##### YUM
 ###### Ensure the yum Security plugin is installed - 'yum install yum-security' (RHEL5) or 'yum install yum-plugin-security' (RHEL6)
-###### Edit the sudoers file and add nagios to use yum while restricting it to ARGs for check-update only.
+###### Edit the sudoers file and allow Nagios to use yum while restricting it to check-update only.
 ``` bash
 nagios ALL = NOPASSWD: /usr/bin/yum --security check-update
 ```
