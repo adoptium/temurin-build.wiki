@@ -20,6 +20,8 @@ define service {
 ```
 
 ##### apt-get
+###### apt is a built in plugin that comes preinstalled 
+###### Define the service on the Nagios server
 ``` bash
 define service{
         use                             generic-service
@@ -36,40 +38,11 @@ define service{
 ``` bash
 nagios ALL = NOPASSWD: /usr/bin/yum --security check-update
 ```
-###### Create a new file check_yum in the machine in its plugin folder /usr/local/nagios/libexec.
-###### Make it executable by nagios (chmod +x check_yum)
+###### Download the check_yum plugin and make it executable
 ``` bash
-#!/bin/bash
-# Test for yum
-if [ ! -x /usr/bin/yum ] ; then
-        echo 'yum CRITICAL - Yum not found!'
-        exit 2
-fi
-# Test for patches required
-/usr/bin/yum --security check-update 2> /dev/null > /tmp/nagios_yum.tmp
-yum_sec=`cat /tmp/nagios_yum.tmp | grep 'package(s)' | awk '{print $1}' `
-yum_needed=`cat /tmp/nagios_yum.tmp | grep 'package(s)' | sed 's/.*out of //' | awk '{print $1}'`
-
-if [[ $yum_needed = "" ]] ; then
-	yum_needed=`cat /tmp/nagios_yum.tmp | grep 'packages' | sed 's/.*; //' | awk '{print $1}'`
-fi
-if [[ $yum_sec -gt 0 ]] ; then
-        echo "yum CRITICAL: "$yum_needed "packages available for upgrade ("$yum_sec "critical updates)"
-	rm /tmp/nagios_yum.tmp
-        exit 2
-fi
-if [[ $yum_needed -gt 0 ]] ; then
-        echo "yum WARNING: "$yum_needed "packages available for upgrade"
-	rm /tmp/nagios_yum.tmp
-        exit 1
-fi
-
-echo "yum OK - No updates available"
-rm /tmp/nagios_yum.tmp
-exit 0
-
+cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/AdoptOpenJDK/openjdk-tests/master/Build/ansible/playbooks/nagios/additional_plugins/check_yum && chmod +x check_yum
 ```
-###### 
+###### Define the service on the Nagios server
 ``` bash
 define service{
         use                             generic-service
@@ -97,83 +70,43 @@ define service{
         }
 ```
 ##### Zypper
-###### Create a new file check_zypper in the machine in its plugin folder /usr/local/nagios/libexec.
-###### Make it executable by nagios (chmod +x check_zypper)
+###### Edit the sudoers file and allow nagios to use zypper while restricting it to list-patches only.
 ``` bash
-#!/bin/bash
-# Test for zypper
-if [ ! -x /usr/bin/zypper ] ; then
-        echo 'Zypper CRITICAL - Zypper not found!'
-        exit 2
-fi
-# Refresh Repo
-/usr/bin/zypper ref >/dev/null 2>&1
-# Test for patches required
-zypper_sec=`/usr/bin/zypper list-patches | grep "security  " | wc -l`
-zypper_needed=`/usr/bin/zypper list-patches | grep "needed |" | wc -l`
-
-if [[ $zypper_sec -gt 0 ]] ; then
-        echo "Zypper CRITICAL: "$zypper_needed "packages available for upgrade ("$zypper_sec "critical updates)"
-        exit 2
-fi
-if [[ $zypper_needed -gt 0 ]] ; then
-        echo "Zypper WARNING: "$zypper_needed "packages available for upgrade"
-        exit 1
-fi
-
-echo "Zypper OK - No updates available"
-exit 0
+nagios ALL = NOPASSWD: /usr/bin/zypper list-patches
+```
+###### Download the check_yum plugin and make it executable
+``` bash
+cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/AdoptOpenJDK/openjdk-tests/master/Build/ansible/playbooks/nagios/additional_plugins/check_zypper && chmod +x check_zypper
 ```
 
-###### Specify the *USERNAME* to login as and which ssh key to use
-###### Ensure the key has been added to the Nagios server and the nagio user has access to it
+###### Define the service on the Nagios server
 ``` bash
 define service{
         use                             generic-service
         host_name                       HOSTNAME
-        check_period			once-a-day-at-8
-        service_description             Updates Required - zypper
-        check_command                   check_ssh_zypper!*USERNAME*!/usr/local/nagios/etc/ssh_keys/*NAMEofKEY.key
+        check_period                    once-a-day-at-8
+        service_description             Updates Required - Zypper
+        check_command                   check_by_ssh!/usr/local/nagios/libexec/check_zypper
         notifications_enabled   0
         }
 ```
 
 ##### softwareupdate - MAC
-###### Create a new file check_sw_up in the machine in its plugin folder /usr/local/nagios/libexec.
-###### Make it executable by nagios (chmod +x check_sw_up)
+###### Download the check_sw_up plugin and make it executable
 ``` bash
-#!/bin/bash
-# Check if any patches are required
-/usr/sbin/softwareupdate -l > /tmp/check_sw_up.tmp
-# Test if any are Security patches or just normal patches
-MAC_sec=`cat /tmp/check_sw_up.tmp | grep "*" | grep -i Security | wc -l`
-MAC_needed=`cat /tmp/check_sw_up.tmp | grep "*" | wc -l`
-#
-if [[ $MAC_sec -gt 0 ]] ; then
-        echo "SW_Updates CRITICAL: "$MAC_needed "packages available for upgrade ("$MAC_sec" critical updates)"
-        rm /tmp/check_sw_up.tmp
-        exit 2
-fi
-if [[ $MAC_needed -gt 0 ]] ; then
-        echo "SW_Updates WARNING: "$MAC_needed "packages available for upgrade"
-        rm /tmp/check_sw_up.tmp
-        exit 1
-fi
-#
-echo "SW_Updates OK: No updates available"
-rm /tmp/check_sw_up.tmp
-exit 0
+cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/AdoptOpenJDK/openjdk-tests/master/Build/ansible/playbooks/nagios/additional_plugins/check_sw_up && chmod +x check_sw_up
 ```
-
+###### Define the service on the Nagios server
 ``` bash
 define service{
         use                             local-service
-        host_name                       HOSTNAME
-        check_period			once-a-day-at-8
+        host_name                       build-macstadium-macos1010-2
+	check_period			once-a-day-at-8
         service_description             Updates Required - softwareupdate
         check_command                   remote_check_sw_up_mac
         notifications_enabled   0
         }
+
 ```
 ##### Account Passwd Expiry
 ###### Edit the sudoers file and allow nagios to execute the chage command
