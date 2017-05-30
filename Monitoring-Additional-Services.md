@@ -109,7 +109,7 @@ define service{
 
 ```
 ##### Account Passwd Expiry
-###### Edit the sudoers file and allow nagios to execute the chage command
+###### Edit the sudoers file using 'visudo' and allow nagios to execute the chage command
 ``` bash
 nagios ALL = NOPASSWD: /usr/bin/chage -l * 
 ```
@@ -119,8 +119,10 @@ nagios ALL = NOPASSWD: /usr/bin/chage -l *
 apt-get install libmonitoring-plugin-perl libnagios-object-perl libnagios-plugin-perl
 ```
 ``` bash
-# CentOS:
+# CentOS/OpenSuse:
 yum -y install perl-Nagios-Plugin
+zypper install perl-Nagios-Plugin
+dnf -y install perl-Nagios-Plugin
 # Edit the sudoers file and comment out "Defaults    requiretty"
 ```
 ``` bash
