@@ -123,7 +123,10 @@ apt-get install libmonitoring-plugin-perl libnagios-object-perl libnagios-plugin
 yum -y install perl-Nagios-Plugin
 # Edit the sudoers file and comment out "Defaults    requiretty"
 ```
-
+``` bash
+# OpenSuse: 
+zypper -y install perl-Nagios-Plugin
+```
 ``` bash
 cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/elio78/nagios/master/check_passwd_expiration.pl && mv check_passwd_expiration.pl check_passwd && chmod +x check_passwd
 vi /usr/local/nagios/libexec/check_passwd
