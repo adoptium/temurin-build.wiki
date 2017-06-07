@@ -91,6 +91,25 @@ define service{
         }
 ```
 
+##### PKG (FreeBSD)
+``` bash
+```
+###### Download the check_pkg plugin and make it executable
+``` bash
+cd /usr/local/nagios/libexec && wget https://raw.githubusercontent.com/AdoptOpenJDK/openjdk-tests/master/Build/ansible/playbooks/nagios/additional_plugins/check_pkg && chmod +x check_pkg
+```
+
+###### Define the service on the Nagios server
+``` bash
+define service{
+        use                             generic-service
+        host_name                       HOSTNAME
+        check_period                    once-a-day-at-8
+        service_description             Updates Required - Zypper
+        check_command                   check_by_ssh!/usr/local/nagios/libexec/check_pkg 2>1 /dev/null
+        notifications_enabled   0
+        }
+```
 ##### softwareupdate - MAC
 ###### Download the check_sw_up plugin and make it executable
 ``` bash
