@@ -4,7 +4,7 @@ Currently these will be based on the levels we build on, and can be expanded wit
 
 * Linux/x86 - Ubuntu 16.04
 * Linux/s390x - Ubuntu 16.04
-* Linux/arm - Ubuntu 16.04
+* Linux/aarch64 - Ubuntu 16.04
 * Linux/ppcle - Fedora 24
 * AIX 7.1TL04 and above (builds may work on TL03, but not TL02)
 * SmartOS 14.1
