@@ -8,5 +8,3 @@ Marlin comes in as the Graphics renderer for both Adopt OpenJDK and Oracle JDK b
 
 1. Font rasteriser (Freetype vs. T2K)
 1. Colour management (OpenJDK uses LCMS, Oracle uses Kodak CMM)
-
-As per Oracle's recent statement to open source these remaining components, we expect this gap to disappear over time.
