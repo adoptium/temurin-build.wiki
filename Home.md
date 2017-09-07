@@ -4,6 +4,7 @@ Welcome to the openjdk-build wiki!
 
 * [[Getting Started...]]
 * [[Other OpenJDK Build Efforts to integrate]]
+* [[Differences between Adopt OpenJDK binaries and Oracle JDK Binaries]]
 
 # Our Infrastructure
 
