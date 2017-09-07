@@ -1,5 +1,3 @@
-TODO Check this for accuracy
-
 There are three major differences between Adopt OpenJDK binaries and Oracle Binaries as of OpenJDK 8 (Java 8).
 
 1. Font rasteriser (Freetype vs. T2K)
