@@ -5,7 +5,7 @@ Currently these will be based on the levels we build on, and can be expanded wit
 * Linux/x86 - Ubuntu 16.04
 * Linux/s390x - Ubuntu 16.04
 * Linux/aarch64 - Ubuntu 16.04
-* Linux/ppcle - Fedora 24
+* Linux/ppcle - Fedora 24 ([Doesn't currently run on RHEL7](https://github.com/AdoptOpenJDK/openjdk-jdk9/issues/1))
 * AIX 7.1TL04 and above (builds may work on TL03, but not TL02)
 * SmartOS 14.1
 * FreeBSD 11.0
