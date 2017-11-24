@@ -24,6 +24,9 @@ You need to create two new repositories for storing nightly builds and release b
 2. Modify the VERSION Choice parameter to add your new variant
 3. Add a new Conditional Step (single) for your variant. (See other variants for the correct values)
 
+### Modify the Release counter job
+1. Add a new line to the job [here](https://ci.adoptopenjdk.net/view/Tooling/job/release_counter/configure) to gather download statistics for your variant.
+
 ### Create a nightly and release pipeline for your variant
 
 TODO add details here. Contact [gdams](https://github.com/gdams) for information.
