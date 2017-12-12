@@ -8,4 +8,4 @@ Welcome to the openjdk-build wiki!
 
 # Work In Progress (WIP) Documents:
 
-* [[[WIP] Minimum OS levels]]
+* [[ [WIP] Minimum OS levels]]
