@@ -9,3 +9,4 @@ Welcome to the openjdk-build wiki!
 # Work In Progress (WIP) Documents:
 
 * [[ [WIP] Minimum OS levels]]
+* [[ [WIP] DRAFT:-Release-proposal-for-OpenJDK-for-Eclipse-OpenJ9-binaries-at-AdoptOpenJDK.]]
