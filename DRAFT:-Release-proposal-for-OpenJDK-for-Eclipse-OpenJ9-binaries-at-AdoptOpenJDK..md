@@ -1,4 +1,4 @@
-# DRAFT: Release proposal for OpenJDK for Eclipse OpenJ9 binaries at AdoptOpenJDK.
+# Release proposal for OpenJDK for Eclipse OpenJ9 binaries at AdoptOpenJDK.
 
 ## Overnight builds
 The AdoptOpenJDK.net project will generate nightly (optimistic) OpenJDK with Eclipse OpenJ9 binaries.  These will be built by taking the head stream for both the Extensions for OpenJDK for Eclipse OpenJ9 and Eclipse OpenJ9 projects.
