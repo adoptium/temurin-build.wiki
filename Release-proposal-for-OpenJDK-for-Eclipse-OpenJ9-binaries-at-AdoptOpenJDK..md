@@ -8,7 +8,7 @@ Towards the end of each month, a github issue will be raised at AdoptOpenJDK.net
 
 The issue will contain the instructions required to take the appropriate levels for both projects (provided by the lead of each project).  For example:
 
-`git clone -b jdk8u152-b16 git@github.com:ibmruntimes/openj9-openjdk-jdk8.git .`
+`git clone -b jdk8u152-b16 git@github.com:ibmruntimes/openj9-openjdk-jdk8.git`
 
 `bash get_source.sh -openj9-sha=c4588bfafe5a722f5d63511963d61aa29b5087de -omr-sha=f5aac41b60c4da745ac9af1023784088d1117404`
 
