@@ -10,7 +10,7 @@ The issue will contain the instructions required to take the appropriate levels 
 
 `git clone -b jdk8u152-b16 git@github.com:ibmruntimes/openj9-openjdk-jdk8.git`
 
-`bash get_source.sh -openj9-sha=c4588bfafe5a722f5d63511963d61aa29b5087de -omr-sha=f5aac41b60c4da745ac9af1023784088d1117404`
+`bash get_source.sh`
 
 This will be used to create the OpenJDK with Eclipse OpenJ9 binaries for each platform.
 Once created and the tests executed at AdoptOpenJDK.net, the issue will be updated with a reference to the test results and link to the binaries (for each platform).  This will include an overall status of PASSED or FAILED.
