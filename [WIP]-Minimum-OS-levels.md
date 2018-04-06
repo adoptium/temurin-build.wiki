@@ -10,3 +10,8 @@ Currently these will be based on the levels we build on, and can be expanded wit
 * SmartOS 14.1
 * FreeBSD 11.0
 * Windows 2008R2
+
+Note for reference - list to general openjdk pages:
+
+* openjdk [Supported build platforms](https://wiki.openjdk.java.net/display/Build/Supported+Build+Platforms)
+* Where to [download and install openjdk](http://openjdk.java.net/install/)
