@@ -1,5 +1,7 @@
 # Minimum OS levels for AdoptOpenJDK binaries
 
+(Related issue for this page: https://github.com/AdoptOpenJDK/openjdk-website/issues/161)
+
 Currently these will be based on the levels we build on, and can be expanded with alternative distributions etc. as we perform more testing and have the information. In addition, minimum compiler levels for JNI libraries should be specified (Still todo!)
 
 * Linux/x86 - Ubuntu 16.04
