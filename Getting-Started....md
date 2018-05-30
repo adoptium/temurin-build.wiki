@@ -2,7 +2,7 @@
 
 ## Simple build steps:
 
-1. `git clone https://github.com/breadbin/openjdk-build.git`
+1. `git clone https://github.com/AdoptOpenJDk/openjdk-build.git`
 2. `cd openjdk-build`
 3. `./makejdk.sh` - If you want produce a tarball add `--destination <path/to/file>` or `-d <path/to/file>`. You can also specify the filename here. eg `./makejdk.sh -d /path/to/file/filename.tar.gz`.
 
