@@ -17,3 +17,4 @@ Note for reference - list to general openjdk pages:
 
 * openjdk [Supported build platforms](https://wiki.openjdk.java.net/display/Build/Supported+Build+Platforms)
 * Where to [download and install openjdk](http://openjdk.java.net/install/)
+* [OpenJ9 platform support](https://www.eclipse.org/openj9/docs/openj9_support/#platform-support)
