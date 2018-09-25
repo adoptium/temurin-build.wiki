@@ -3,7 +3,7 @@
 
 {| class="wikitable"
 |-
-! Platform !! Build !! externaltest !! systemtest !! openjdktest !! RELEASE
+! Platform !! externaltest !! systemtest !! openjdktest !! RELEASE
 
 |- |  aix-ppc64-hotspot ||
 
@@ -22,7 +22,6 @@
 
 |- |  
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11/job/jdk11-linux-x64-hotspot/ linux-x64-hotspot] ||
-PASS ||
 [https://ci.adoptopenjdk.net/job/openjdk11_hs_externaltest_x86-64_linux <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_externaltest_x86-64_linux'>] ||
 [https://ci.adoptopenjdk.net/job/openjdk11_hs_systemtest_x86-64_linux <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_systemtest_x86-64_linux'>] ||
 [https://ci.adoptopenjdk.net/job/openjdk11_hs_openjdktest_x86-64_linux <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_openjdktest_x86-64_linux'>] ||
