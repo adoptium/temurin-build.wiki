@@ -1,0 +1,54 @@
+# JDK11+28
+
+
+{| class="wikitable"
+|-
+! Platform !! Build !! externaltest !! systemtest !! openjdktest !! RELEASE
+
+|- |  aix-ppc64-hotspot ||
+
+
+|- |  aix-ppc64-openj9 ||
+
+
+|- |  linux-aarch64-hotspot ||
+
+
+|- |  linux-arm-hotspot ||
+
+
+|- |  linux-ppc64le-hotspot ||
+
+
+|- |  linux-ppc64le-openj9 ||
+
+
+|- |  linux-s390x-hotspot ||
+
+
+|- |  linux-s390x-openj9 ||
+
+
+|- |  linux-x64-hotspot ||
+
+
+|- |  linux-x64-openj9 ||
+PASS ||
+missing ||
+[https://ci.adoptopenjdk.net/blue/organizations/jenkins/openjdk11_hs_systemtest_x86-64_linux/detail/openjdk11_hs_systemtest_x86-64_linux/12/pipeline/64 failed] ||
+||
+Pass as tests ignored
+
+|- |  linux-x64-openj9-linuxXL ||
+
+
+|- |  mac-x64-hotspot ||
+
+
+|- |  windows-x64-hotspot ||
+
+
+|- |  windows-x64-openj9 ||
+
+|} 
+
