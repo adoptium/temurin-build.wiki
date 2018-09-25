@@ -20,7 +20,8 @@
 |- |  linux-s390x-hotspot ||
 
 
-|- |  linux-x64-hotspot ||
+|- |  
+[https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11/job/jdk11-linux-x64-hotspot/ linux-x64-hotspot] ||
 PASS ||
 missing ||
 [https://ci.adoptopenjdk.net/job/openjdk11_hs_systemtest_x86-64_linux/12/console failed] ||
