@@ -23,10 +23,11 @@
 |- |  
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11/job/jdk11-linux-x64-hotspot/ linux-x64-hotspot] ||
 PASS ||
-missing ||
-[https://ci.adoptopenjdk.net/job/openjdk11_hs_systemtest_x86-64_linux/12/console failed] ||
-||
-Pass as tests ignored
+[https://ci.adoptopenjdk.net/job/openjdk11_hs_externaltest_x86-64_linux <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_externaltest_x86-64_linux'>] ||
+[https://ci.adoptopenjdk.net/job/openjdk11_hs_systemtest_x86-64_linux <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_systemtest_x86-64_linux'>] ||
+[https://ci.adoptopenjdk.net/job/openjdk11_hs_openjdktest_x86-64_linux <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_openjdktest_x86-64_linux'>] ||
+[https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11/job/jdk11-linux-x64-hotspot/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=build-scripts/jobs/jdk11/jdk11-linux-x64-hotspot'>]
+
 
 
 |- |  mac-x64-hotspot ||
