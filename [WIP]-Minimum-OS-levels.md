@@ -9,6 +9,7 @@ Currently these will be based on the levels we build on, and can be expanded wit
 * Linux/aarch64 - RHEL/CentOS 7.4
 * Linux/ppcle - RHEL/CentOS 7.4
 * AIX 7.1TL04 and above (builds may work on TL03, but not TL02)
+* macos 10.10
 * ~SmartOS 14.1~
 * ~FreeBSD 11.0~
 * Windows 2008R2 / Windows 7
