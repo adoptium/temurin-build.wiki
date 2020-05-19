@@ -1,3 +1,7 @@
+This table is deprecated as it contains a hard-coded list of build and test jobs for a snapshot set of platforms that get built at the project.  This table only includes sanity level testing, and does not show the state of the extended level testing that is triggered.  
+
+For a more complete and current view of what is triggered via the build pipelines please refer to [https://trss.adoptopenjdk.net trss.adoptopenjdk.net] (and click on the Grid view link for any particular pipeline run).
+
 {| class="wikitable"
 |-
 ! Platform !! externaltest !! systemtest !! openjdktest !! RELEASE
@@ -102,32 +106,30 @@ N/A ||
 |- |
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-mac-x64-hotspot/ mac-x64-hotspot] ||
 N/A ||
-[https://ci.adoptopenjdk.net/job/openjdk11_hs_systemtest_x86-64_macos <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_systemtest_x86-64_macos'>] ||
-[https://ci.adoptopenjdk.net/job/openjdk11_hs_openjdktest_x86-64_macos <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_openjdktest_x86-64_macos'>] ||
+[https://ci.adoptopenjdk.net/job/Test_openjdk11_hs_sanity.system_x86-64_mac <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=Test_openjdk11_hs_sanity.system_x86-64_mac'>] ||
+NA ||
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-mac-x64-hotspot/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=build-scripts/jobs/jdk11u/jdk11u-mac-x64-hotspot'>]
 
 |- |
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-mac-x64-openj9/ mac-x64-openj9] ||
 N/A ||
-N/A ||
-[https://ci.adoptopenjdk.net/job/openjdk11_j9_openjdktest_x86-64_macos <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_j9_openjdktest_x86-64_macos'>] ||
+[https://ci.adoptopenjdk.net/job/Test_openjdk11_j9_sanity.system_x86-64_mac/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=Test_openjdk11_j9_sanity.system_x86-64_mac'>] ||
+[https://ci.adoptopenjdk.net/job/Test_openjdk11_j9_sanity.openjdk_x86-64_mac <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=Test_openjdk11_j9_sanity.openjdk_x86-64_mac'>] ||
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-mac-x64-openj9/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=build-scripts/jobs/jdk11u/jdk11u-mac-x64-openj9'>]
 
 
 |- |
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-windows-x64-hotspot/ windows-x64-hotspot] ||
 N/A ||
-N/A ||
-[https://ci.adoptopenjdk.net/job/openjdk11_hs_openjdktest_x86-64_windows <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_hs_openjdktest_x86-64_windows'>] ||
+[https://ci.adoptopenjdk.net/job/Test_openjdk11_hs_sanity.system_x86-64_windows/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=Test_openjdk11_hs_sanity.system_x86-64_windows'>] ||
+[https://ci.adoptopenjdk.net/job/Test_openjdk11_hs_sanity.openjdk_x86-64_windows <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=Test_openjdk11_hs_sanity.openjdk_x86-64_windows'>] ||
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-windows-x64-hotspot/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=build-scripts/jobs/jdk11u/jdk11u-windows-x64-hotspot'>]
-
-
 
 |- |
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-windows-x64-openj9/ windows-x64-openj9] ||
 N/A ||
-N/A ||
-[https://ci.adoptopenjdk.net/job/openjdk11_j9_openjdktest_x86-64_windows <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=openjdk11_j9_openjdktest_x86-64_windows'>] ||
+[https://ci.adoptopenjdk.net/job/Test_openjdk11_j9_sanity.system_x86-64_windows/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=Test_openjdk11_j9_sanity.system_x86-64_windows'>] ||
+[https://ci.adoptopenjdk.net/job/Test_openjdk11_j9_sanity.openjdk_x86-64_windows <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=Test_openjdk11_j9_sanity.openjdk_x86-64_windows'>] ||
 [https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-windows-x64-openj9/ <img src='https://ci.adoptopenjdk.net/buildStatus/icon?job=build-scripts/jobs/jdk11u/jdk11u-windows-x64-openj9'>]
 
 
