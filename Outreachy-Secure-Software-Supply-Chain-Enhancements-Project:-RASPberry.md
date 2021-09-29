@@ -8,4 +8,12 @@ Read about why SBOMs are important:
 - https://www.fdd.org/analysis/2021/09/29/a-software-bill-of-materials-is-critical-for-comprehensive-risk-management/
 - https://blog.sonatype.com/why-you-need-a-software-bill-of-materials-more-than-ever
 
+Review CycloneDX learning materials and documentation:
+- https://cyclonedx.org/news/cyclonedx-launches-learning-series/
+
+Look at some of the completed and on-going issues to support reproducible builds 
+- https://github.com/adoptium/temurin-build/issues/2522
+- https://github.com/adoptium/temurin-build/issues/2594
+
+
 Andrew Leonard, Stewart Addison and Shelley Lambert are mentors on this project.
