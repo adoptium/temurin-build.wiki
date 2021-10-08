@@ -15,5 +15,6 @@ Look at some of the completed and on-going issues to support reproducible builds
 - https://github.com/adoptium/temurin-build/issues/2522
 - https://github.com/adoptium/temurin-build/issues/2594
 
+## Mentors
 
 Andrew Leonard, Stewart Addison and Shelley Lambert are mentors on this project.
