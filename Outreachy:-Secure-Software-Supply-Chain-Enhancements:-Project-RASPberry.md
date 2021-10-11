@@ -14,6 +14,7 @@ Review CycloneDX learning materials and documentation:
 Look at some of the completed and on-going issues to support reproducible builds 
 - https://github.com/adoptium/temurin-build/issues/2522
 - https://github.com/adoptium/temurin-build/issues/2594
+- https://github.com/adoptium/temurin-build/issues/2753
 
 ## Mentors
 
