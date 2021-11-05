@@ -16,6 +16,9 @@ Look at some of the completed and on-going issues to support reproducible builds
 - https://github.com/adoptium/temurin-build/issues/2594
 - https://github.com/adoptium/temurin-build/issues/2753
 
+Project RASPberry Q&A session
+- Q&A session [recording link](https://bluejeans.com/s/RUt@eqFL16R)
+
 ## Mentors
 
 Andrew Leonard, Stewart Addison and Shelley Lambert are mentors on this project.
