@@ -29,7 +29,9 @@ docker run -it -u=$(id -u):$(id -g) -w /.path./workspace -v /.path./workspace:/.
 
 `#export BUILD_ARGS= for any build args`
 
-`#export CONFIGURE_ARGS= for any openjdk configure args`
+`# `
+
+`#export CONFIGURE_ARGS=--with-ccache-dir=<ccachedir>`
 
 7. Perform build with command:
 
