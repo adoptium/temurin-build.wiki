@@ -17,7 +17,8 @@ Note: If you have SELinux enabled (check with sestatus), then use -v /..path../w
 
 4. git clone https://github.com/adoptium/temurin-build.git
 2. cd temurin-build
-3. Set the following environment variables, put into a script and source to make easier:
+3. Set the following environment variables, put into a script and source to make easier. Choose settings appropriate to your required arch, target, variant and version to build..:
+
 `
 export ARCHITECTURE=x64
 
