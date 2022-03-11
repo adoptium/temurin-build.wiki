@@ -11,7 +11,7 @@ mkdir workspace
 
 3. Start docker container, substitute full path to workspace:
 
-docker run -it -u=$(id -u):$(id -g) -w /..path../workspace -v /..path../workspace:/..path../workspace \<image\> bash
+docker run -it -u=$(id -u):$(id -g) -w /..path../workspace -v /..path../workspace:/..path../workspace \<image from (1)\> bash
 
 **Note**: If you have SELinux enabled (check with sestatus), then use -v /..path../workspace:/..path../workspace:z
 
