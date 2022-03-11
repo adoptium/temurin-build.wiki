@@ -13,9 +13,11 @@ mkdir workspace
 
 docker run -it -w /..path../workspace -v /..path../workspace:/..path../workspace \<image\> bash
 
+Note: If you have SELinux enabled (check with sestatus), then use -v /..path../workspace:/..path../workspace:z
+
 4. git clone https://github.com/adoptium/temurin-build.git
 2. cd temurin-build
-3. set the following environment variables, put into a script and source to make easier:
+3. Set the following environment variables, put into a script and source to make easier:
 `
 export ARCHITECTURE=x64
 
@@ -29,7 +31,8 @@ export JAVA_TO_BUILD=jdk17u
 
 #export CONFIGURE_ARGS= for any openjdk configure args
 `
-4. perform build with command:
+
+4. Perform build with command:
 `
 build-farm/make-adopt-build-farm.sh 
 `
