@@ -19,21 +19,19 @@ Note: If you have SELinux enabled (check with sestatus), then use -v /..path../w
 2. cd temurin-build
 3. Set the following environment variables, put into a script and source to make easier. Choose settings appropriate to your required arch, target, variant and version to build..:
 
-`
-export ARCHITECTURE=x64
+`export ARCHITECTURE=x64`
 
-export TARGET_OS=linux
+`export TARGET_OS=linux`
 
-export VARIANT=temurin
+`export VARIANT=temurin`
 
-export JAVA_TO_BUILD=jdk17u
+`export JAVA_TO_BUILD=jdk17u`
 
-#export BUILD_ARGS= for any build args
+`#export BUILD_ARGS= for any build args`
 
-#export CONFIGURE_ARGS= for any openjdk configure args
-`
+`#export CONFIGURE_ARGS= for any openjdk configure args`
 
 4. Perform build with command:
-`
-build-farm/make-adopt-build-farm.sh 
-`
+
+`build-farm/make-adopt-build-farm.sh `
+
