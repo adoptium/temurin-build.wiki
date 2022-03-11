@@ -13,7 +13,7 @@ mkdir workspace
 
 docker run -it -w /..path../workspace -v /..path../workspace:/..path../workspace \<image\> bash
 
-Note: If you have SELinux enabled (check with sestatus), then use -v /..path../workspace:/..path../workspace:z
+**Note**: If you have SELinux enabled (check with sestatus), then use -v /..path../workspace:/..path../workspace:z
 
 4. git clone https://github.com/adoptium/temurin-build.git
 2. cd temurin-build
