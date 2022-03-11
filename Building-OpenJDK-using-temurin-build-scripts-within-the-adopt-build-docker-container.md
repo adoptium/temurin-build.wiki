@@ -16,8 +16,8 @@ docker run -it -w /..path../workspace -v /..path../workspace:/..path../workspace
 **Note**: If you have SELinux enabled (check with sestatus), then use -v /..path../workspace:/..path../workspace:z
 
 4. git clone https://github.com/adoptium/temurin-build.git
-2. cd temurin-build
-3. Set the following environment variables, put into a script and source to make easier. Choose settings appropriate to your required arch, target, variant and version to build..:
+5. cd temurin-build
+6. Set the following environment variables, put into a script and source to make easier. Choose settings appropriate to your required arch, target, variant and version to build..:
 
 `export ARCHITECTURE=x64`
 
@@ -31,7 +31,7 @@ docker run -it -w /..path../workspace -v /..path../workspace:/..path../workspace
 
 `#export CONFIGURE_ARGS= for any openjdk configure args`
 
-4. Perform build with command:
+7. Perform build with command:
 
 `build-farm/make-adopt-build-farm.sh `
 
