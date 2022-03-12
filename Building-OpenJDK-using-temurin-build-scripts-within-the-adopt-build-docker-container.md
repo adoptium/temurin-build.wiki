@@ -29,7 +29,7 @@ docker run -it -u=$(id -u):$(id -g) -w /.path./workspace -v /.path./workspace:/.
 
 `#export BUILD_ARGS= for any build args`
 
-`# `
+`# Set --with-ccache-dir if default ccache location is not writable from the docker contain`
 
 `#export CONFIGURE_ARGS=--with-ccache-dir=<ccachedir>`
 
