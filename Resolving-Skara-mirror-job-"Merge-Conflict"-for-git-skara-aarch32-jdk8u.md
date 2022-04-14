@@ -15,8 +15,7 @@ The likely cause is an adoptium patch which causes a re-gen of this file, confli
 `bash ./skaraMirror.sh aarch32-port-jdk8u git@github.com:adoptium/aarch32-jdk8u.git`
 
 It should fail with the merge conflict the same as the jenkins job.
-
-`Merge-conflict common/autoconf/generated-configure.sh` merging into release branch.
+Possibly .hgtags or common/autoconf/generated-configure.sh.
 
 3. The merge conflict will come from trying to merge a tag into the release branch, eg:
 
@@ -30,9 +29,13 @@ It should fail with the merge conflict the same as the jenkins job.
 
 `bash common/autoconf/autogen.sh`
 
-5. Add and commit the resolved conflict:
+5. If .hgtags is also in conflict, edit the file, go to the bottom and resolve .hgtags to contain both HEAD and upstream tags.
+
+6. Add and commit the resolved conflict:
 
 `git add common/autoconf/generated-configure.sh`
+
+`git add .hgtags`
 
 `git commit -s -m"Resolve merge conflict"`
 
