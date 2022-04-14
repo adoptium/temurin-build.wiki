@@ -27,11 +27,13 @@ Possibly .hgtags or common/autoconf/generated-configure.sh.
 
 `git status` (check conflict is as expected)
 
+5. If common/autoconf/generated-configure.sh is in conflict, run:
+
 `bash common/autoconf/autogen.sh`
 
-5. If .hgtags is also in conflict, edit the file, go to the bottom and resolve .hgtags to contain both HEAD and upstream tags.
+6. If .hgtags is also in conflict, edit the file, go to the bottom and resolve .hgtags to contain both HEAD and upstream tags, ensure only one occurrence of each tag exists.
 
-6. Add and commit the resolved conflict:
+7. Add and commit the resolved conflict:
 
 `git add common/autoconf/generated-configure.sh`
 
@@ -39,13 +41,13 @@ Possibly .hgtags or common/autoconf/generated-configure.sh.
 
 `git commit -s -m"Resolve merge conflict"`
 
-6. Complete the merge by tagging the resultant commit, **replacing ${tag} with the tag from the "Merging build tag _$tag_ into release branch" message from the skaraMirror.sh script output**:
+8. Complete the merge by tagging the resultant commit, **replacing ${tag} with the tag from the "Merging build tag _$tag_ into release branch" message from the skaraMirror.sh script output**:
 
 `git tag -a "${tag}_adopt" -m "Merged ${tag} into release"`
 
-7. Push the resolved conflict to the remote repo:
+9. Push the resolved conflict to the remote repo:
 
 `git push --tags origin release`
 
-8. Now delete the "workspace" directory and repeat from point (2.) to see if it now succeeds, if not there is probably another conflict, thus repeat steps 3-7 above.
+10. Now delete the "workspace" directory and repeat from point (2.) to see if it now succeeds, if not there is probably another conflict, thus repeat steps 3-9 above.
 
