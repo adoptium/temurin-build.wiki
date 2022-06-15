@@ -49,4 +49,8 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 3. Change JAVA_VERSION parameter to "jdkNN"
 4. Build the pipeline_jobs_generator_jdkNN job, and ensure the new pipeline build jobs are created: https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/
 
-## Run a test
+## Run a test pipeline build
+1. Build the newly generate pipeline job : https://ci.adoptopenjdk.net/job/build-scripts/job/openjdkNN-pipeline/
+2. Verify all build successfully
+
+
