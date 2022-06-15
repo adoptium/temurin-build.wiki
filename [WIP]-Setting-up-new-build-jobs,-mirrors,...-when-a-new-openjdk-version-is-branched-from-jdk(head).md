@@ -43,6 +43,10 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 ## Create pipeline_jobs_generator_jdkNN job
 1. Duplicate an existing job: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk17u/ and name pipeline_jobs_generator_jdkNN
 2. Change JAVA_VERSION parameter to "jdkNN"
-3. Build the job, and ensure new pipline build jobs are created: https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/
+3. Create the pipeline job configuration: https://github.com/adoptium/ci-jenkins-pipelines/tree/master/pipelines/jobs/configurations , using the previous version file contents as a basis:
+  - Create jdkNN.groovy
+  - Create jdkNN_pipeline_config.groovy
+  - Create PR and merge
+4. Build the pipeline_jobs_generator_jdkNN job, and ensure the new pipeline build jobs are created: https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/
 
-
+## Run a test
