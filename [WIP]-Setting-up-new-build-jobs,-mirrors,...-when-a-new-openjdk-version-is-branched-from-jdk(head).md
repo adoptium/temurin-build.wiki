@@ -1,5 +1,6 @@
 Prerequistes:
 * Write access to be able to push to the Adoptium mirror repositories (permission group ???).
+* Access to Jenkins utils jobs: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/
 
 ## Create the new adoptium mirror
 1. Request from the Eclipse Help Desk a new adoptium github repository is created:
@@ -38,4 +39,10 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 6. Build the new git-skara-jdkNN job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
 
 7. Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
+
+## Create pipeline_jobs_generator_jdkNN job
+1. Duplicate an existing job: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk17u/ and name pipeline_jobs_generator_jdkNN
+2. Change JAVA_VERSION parameter to "jdkNN"
+3. Build the job, and ensure new pipline build jobs are created: https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/
+
 
