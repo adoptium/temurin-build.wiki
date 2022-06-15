@@ -40,13 +40,13 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 
 7. Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
 
-## Create pipeline_jobs_generator_jdkNN job
-1. Duplicate an existing job: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk17u/ and name pipeline_jobs_generator_jdkNN
-2. Change JAVA_VERSION parameter to "jdkNN"
-3. Create the pipeline job configuration: https://github.com/adoptium/ci-jenkins-pipelines/tree/master/pipelines/jobs/configurations , using the previous version file contents as a basis:
+## Create pipeline_jobs_generator_jdkNN job and configuration
+1. Create the pipeline job configuration: https://github.com/adoptium/ci-jenkins-pipelines/tree/master/pipelines/jobs/configurations , using the previous version file contents as a basis:
   - Create jdkNN.groovy
   - Create jdkNN_pipeline_config.groovy
   - Create PR and merge
+2. Duplicate an existing job: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk17u/ and name pipeline_jobs_generator_jdkNN
+3. Change JAVA_VERSION parameter to "jdkNN"
 4. Build the pipeline_jobs_generator_jdkNN job, and ensure the new pipeline build jobs are created: https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/
 
 ## Run a test
