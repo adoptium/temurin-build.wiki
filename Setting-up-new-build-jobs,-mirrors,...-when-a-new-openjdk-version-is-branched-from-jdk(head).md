@@ -40,7 +40,7 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 
 7. Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
 
-## Ensure the temurinNN-binaries is created
+## Ensure the temurinNN-binaries repository is created
 1. Does https://github.com/adoptium/temurinNN-binaries exist?
 2. If not create an Eclipse Help Desk issue to create a new repository using [temurin18-binaries](https://github.com/adoptium/temurin18-binaries) as an example for permissions.
 3. Create README.md based on https://github.com/adoptium/temurin18-binaries/README.md
