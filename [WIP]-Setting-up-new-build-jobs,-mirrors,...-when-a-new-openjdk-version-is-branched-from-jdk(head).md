@@ -1,0 +1,22 @@
+Prerequistes:
+* Write access to be able to push to the Adoptium mirror repositories (permission group ???).
+
+## Create the new adoptium mirror
+1. Request from the Eclipse Help Desk a new adoptium github repository is created:
+  - New repository: https://github.com/adoptium/jdk\<NN\>
+  - Access permissions should be the same as existing repostories, eg.copy https://github.com/adoptium/jdk18u
+  - Example Help Desk issue: https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/1405
+2. Once the new repository has been created, populate it with a mirror of the upstream openjdk repository:
+
+`git clone --mirror git@github.com:openjdk/jdkNN.git`
+
+`cd jdkNN.git`
+
+`git push --mirror git@github.com:adoptium/jdkNN.git`
+
+Ignore any errors attempting to push to branch "main".
+Verify repository populated successfully with branch "master".
+
+3. Delete any upstream "pr/nn" branches
+
+
