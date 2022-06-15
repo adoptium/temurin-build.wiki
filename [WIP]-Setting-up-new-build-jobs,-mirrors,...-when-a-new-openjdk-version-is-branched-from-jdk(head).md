@@ -29,10 +29,13 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 
 `git push origin dev`
 
-4. Create the skara mirror job:
+5. Create the skara mirror job:
   - Duplicate existing job https://ci.adoptopenjdk.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdk/
   - Name git-skara-jdkNN, also edit Build->Execute shell command to call:
 
 `bash ./skaraMirror.sh jdkNN`
 
-5. Build the new git-skara-jdkNN job. It should
+6. Build the new git-skara-jdkNN job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
+
+7. Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
+
