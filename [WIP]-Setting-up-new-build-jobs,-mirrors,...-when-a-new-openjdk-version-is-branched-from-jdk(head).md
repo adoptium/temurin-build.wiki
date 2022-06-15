@@ -19,4 +19,9 @@ Verify repository populated successfully with branch "master".
 
 3. Delete any upstream "pr/nn" branches
 
+4. Create the skara mirror job:
+  - Duplicate existing job https://ci.adoptopenjdk.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdk/
+  - Name git-skara-jdkNN, also edit Build->Execute shell command to call:
+
+`bash ./skaraMirror.sh jdkNN`
 
