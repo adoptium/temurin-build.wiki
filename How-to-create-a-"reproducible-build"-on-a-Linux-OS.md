@@ -46,6 +46,16 @@ JDK Archive: `workspace/target/jdk-hotspot.tar.gz`
 
 CycloneDX SBOM: `workspace/target/jdk-hotspot.sbom`
 
+### Expected differences:
+
+Currently identical JDK images will have the following differences:
+
+* jdk-19+
+  * lib/server/classes_nocoops.jsa
+* jdk-17.0.4+
+  * lib/server/classes.jsa
+  * lib/server/classes_nocoops.jsa
+
 
 
 
