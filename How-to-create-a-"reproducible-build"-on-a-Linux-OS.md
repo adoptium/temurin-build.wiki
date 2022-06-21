@@ -32,7 +32,7 @@ If you are using the Adoptium Temurin docker images, then your environment will 
 Otherwise, your environment should be as specified for building the target JDK version.
 See: https://openjdk.org/groups/build/doc/building.html
 
-### Building a reproducible build using the temurin-build scripts
+## Building a reproducible build using the temurin-build scripts
 
 **Commands:**
 
