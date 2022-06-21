@@ -48,7 +48,8 @@ CycloneDX SBOM: `workspace/target/jdk-hotspot.sbom`
 
 ### Expected differences:
 
-Currently identical JDK images will have the following differences:
+Currently identical JDK images "may" have the following differences, if building on the same
+physical machine as the original quite often these will be identical as well:
 
 * jdk-19+
   * lib/server/classes_nocoops.jsa
