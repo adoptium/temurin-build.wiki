@@ -13,9 +13,15 @@ at the present time the identical envionment can be achieved by building on the 
 as the original build, or build using a docker or podman container that was used for the same
 original build.
 
-Adoptium Temurin build use the following docker images:
+### Building using the Adoptium Temurin docker images
+
+Adoptium Temurin builds use the following docker images:
  * Linux x64 : docker pull adoptopenjdk/centos6_build_image
  * Linux arm64 : docker pull adoptopenjdk/centos7_build_image
+
+Starting a container in your local directory under a workspace folder:
+mkdir workspace
+docker run -it -u=$(id -u):$(id -g) -w $(pwd)/workspace -v $(pwd)/workspace:$(pwd)/workspace <image> bash
 
 ### Required build tooling
 
