@@ -27,6 +27,8 @@ Starting a container in your local directory under a workspace folder:
 
 ### Required build tooling
 
+If you are using the Adoptium Temurin docker images, then your environment will already be setup.
+
 Your environment should be as specified for building the target JDK version.
 See: https://openjdk.org/groups/build/doc/building.html
 
