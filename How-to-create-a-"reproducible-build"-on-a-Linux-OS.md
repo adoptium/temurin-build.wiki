@@ -30,7 +30,7 @@ See: https://openjdk.org/groups/build/doc/building.html
 
 `export JAVA_TO_BUILD=jdk`
 
-`export SCM_REF=jdk-20+2_adopt`
+`export SCM_REF=jdk-20+2_adopt` (The build tag you want to build, don't set to build HEAD)
 
 `export RELEASE=true`
 
