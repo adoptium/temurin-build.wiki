@@ -6,7 +6,7 @@
 To create a reproducible build you need a Linux OS environment identical to the
 environment of the build you want to reproduce.
 
-### What does "identical" mean?
+### What does "identical" environment mean?
 
 So the exact environment dependencies is work in-progress, so
 at the present time the identical envionment can be achieved by building on the same machine
