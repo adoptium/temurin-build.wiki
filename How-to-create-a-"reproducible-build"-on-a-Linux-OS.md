@@ -20,8 +20,10 @@ Adoptium Temurin builds use the following docker images:
  * Linux arm64 : docker pull adoptopenjdk/centos7_build_image
 
 Starting a container in your local directory under a workspace folder:
-mkdir workspace
-docker run -it -u=$(id -u):$(id -g) -w $(pwd)/workspace -v $(pwd)/workspace:$(pwd)/workspace <image> bash
+
+`mkdir workspace`
+
+`docker run -it -u=$(id -u):$(id -g) -w $(pwd)/workspace -v $(pwd)/workspace:$(pwd)/workspace <image> bash`
 
 ### Required build tooling
 
