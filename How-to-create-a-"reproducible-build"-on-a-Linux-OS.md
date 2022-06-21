@@ -13,6 +13,10 @@ at the present time the identical envionment can be achieved by building on the 
 as the original build, or build using a docker or podman container that was used for the same
 original build.
 
+Adoptium Temurin build use the following docker images:
+ * Linux x64 : docker pull adoptopenjdk/centos6_build_image
+ * Linux arm64 : docker pull adoptopenjdk/centos7_build_image
+
 ### Required build tooling
 
 Your environment should be as specified for building the target JDK version.
