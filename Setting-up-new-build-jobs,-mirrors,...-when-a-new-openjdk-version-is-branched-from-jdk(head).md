@@ -68,6 +68,10 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 1. Build the newly generate pipeline job : https://ci.adoptopenjdk.net/job/build-scripts/job/openjdkNN-pipeline/
 2. Verify all build successfully
 
+## Update jdk head pipeline_jobs_generator_jdk job to next head version
+1. https://ci.adoptopenjdk.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk/configure, update JAVA_VERSION to the new jdk(head) version.
+2. Run the updated job to update the jdk(head) build jobs
+
 ## Update website-v2 to support jdkNN
 1. https://github.com/adoptium/website-v2
 
