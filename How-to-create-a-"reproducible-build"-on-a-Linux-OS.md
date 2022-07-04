@@ -58,7 +58,7 @@ Once the build has successfully completed the built JDK archive will be availabl
 
 JDK Archive: `workspace/target/jdk-hotspot.tar.gz`
 
-CycloneDX SBOM: `workspace/target/jdk-hotspot.sbom`
+CycloneDX SBOM: `workspace/target/jdk-hotspot.json`
 
 ### Expected differences:
 
