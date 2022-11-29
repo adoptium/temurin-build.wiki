@@ -7,7 +7,16 @@ We would like help from an Outreachy intern to verify the Eclipse Temurin SBOM, 
 - check that the contents of the SBOM are complete enough to reflect our build (with SHAs, tool versions etc) and contain all the information required to reproduce a build (so that it is binary identical)
 - adapt an existing or develop a new Jenkins pipeline script to take an SBOM artifact as input, to launch a new build, which would be binary identical to the build that the SBOM originated from
 
-## Project outline
+## Project reading
+- Review https://www.ntia.gov/files/ntia/publications/howto_guide_for_sbom_generation_v1.pdf
+
+## Project tasks
+
+- Before we publish our SBOM content, we must ensure that it is in a valid json format using the SBOM CLI tool. [Issue 3018](https://github.com/adoptium/temurin-build/issues/3018)
+- Sign the SBOM see [Issue 3158](https://github.com/adoptium/temurin-build/issues/3158)
+- Verify that the SBOM contains all the necessary information to duplicate a build and is complete enough to reflect our build (including SHAs, tool versions, etc). (so that it is binary identical)
+- Update our CI Jenkins build SBOM generating APIs to produce a complete list of linux package dependencies depending on the build process' active `strace`, utilizing the Temurin package determination scripting that is already in place.
+
 
 ## Participants
 
