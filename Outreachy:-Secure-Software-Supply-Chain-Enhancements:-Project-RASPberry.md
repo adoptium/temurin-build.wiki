@@ -19,6 +19,8 @@ Look at some of the completed and on-going issues to support reproducible builds
 Project RASPberry Q&A session
 - Q&A session [recording link](https://bluejeans.com/s/RUt@eqFL16R)
 
-## Mentors
+## Participants
 
-Andrew Leonard, Stewart Addison and Shelley Lambert are mentors on this project.
+Intern: Sehrish Aslam
+
+Mentors: Andrew Leonard, Stewart Addison and Shelley Lambert
