@@ -12,10 +12,12 @@ We would like help from an Outreachy intern to verify the Eclipse Temurin SBOM, 
 
 ## Project tasks
 
-- Before we publish our SBOM content, we must ensure that it is in a valid json format using the SBOM CLI tool. [Issue 3018](https://github.com/adoptium/temurin-build/issues/3018) - can likely be done as a Smoke Test (see diagram below)
-- Sign the SBOM see [Issue 3158](https://github.com/adoptium/temurin-build/issues/3158) - an update to the SBOM creation step 
-- Verify that the SBOM contains all the necessary information to duplicate a build and is complete enough to reflect our build (including SHAs, tool versions, etc). (so that it is binary identical)
-- Update our CI Jenkins build SBOM generating APIs to produce a complete list of linux package dependencies depending on the build process' active `strace`, utilizing the Temurin package determination scripting that is already in place. - in the SBOM creation step (as per diagram below)
+- [Issue 3018](https://github.com/adoptium/temurin-build/issues/3018): Before we publish our SBOM content, we must ensure that it is in a valid json format using the SBOM CLI tool. This can likely be done as a Smoke Test (see diagram below)
+- [Issue 3158](https://github.com/adoptium/temurin-build/issues/3158): Sign the SBOM using JSF (rather than the current way it is done via the same mechanism as how we sign the tarballs) - an update to the SBOM creation step 
+
+- [Issue 3174](https://github.com/adoptium/temurin-build/issues/3174): Update our CI Jenkins build SBOM generating APIs to produce a complete list of linux package dependencies depending on the build process' active `strace`, utilizing the Temurin package determination scripting that is already in place. - in the SBOM creation step (as per diagram below)
+
+- [Issue 3104](https://github.com/adoptium/temurin-build/issues/3104): Verify that the SBOM contains all the necessary information to duplicate a build and is complete enough to reflect our build (including SHAs, tool versions, etc). (so that it is binary identical)
 
 <img width="1204" alt="releaseProcess" src="https://user-images.githubusercontent.com/2836948/208331454-9dc89ee1-67e6-45fa-9a44-722915f37103.png">
 
