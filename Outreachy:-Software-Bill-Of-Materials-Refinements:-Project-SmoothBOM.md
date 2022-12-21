@@ -13,7 +13,7 @@ We would like help from an Outreachy intern to verify the Eclipse Temurin SBOM, 
 ## Project tasks
 
 - [Issue 3018](https://github.com/adoptium/temurin-build/issues/3018): Before we publish our SBOM content, we must ensure that it is in a valid json format using the SBOM CLI tool. This can likely be done as a Smoke Test (see diagram below)
-- [Issue 3158](https://github.com/adoptium/temurin-build/issues/3158): Sign the SBOM using JSF (rather than the current way it is done via the same mechanism as how we sign the tarballs) - an update to the SBOM creation step 
+- [Issue 3158](https://github.com/adoptium/temurin-build/issues/3158): Sign the SBOM using JSF (rather than the current way it is done via the same mechanism as how we sign the tarballs), see this [comment](https://github.com/adoptium/temurin-build/issues/3158#issuecomment-1326648641) for the new approach to signing that we would like to use. - an update to the SBOM creation step 
 
 - [Issue 3174](https://github.com/adoptium/temurin-build/issues/3174): Update our CI Jenkins build SBOM generating APIs to produce a complete list of linux package dependencies depending on the build process' active `strace`, utilizing the Temurin package determination scripting that is already in place. - in the SBOM creation step (as per diagram below)
 
