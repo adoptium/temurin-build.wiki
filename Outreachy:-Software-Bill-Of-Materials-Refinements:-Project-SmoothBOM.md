@@ -3,7 +3,7 @@ An SBOM, or Software Bill of Materials, is an artifact that is created at build 
 
 We would like help from an Outreachy intern to verify the Eclipse Temurin SBOM, for example:
 
-- verify our SBOM content is in a valid json format before we publish it using the SBOM CLI tool
+- validate our SBOM content is well-formed json before we publish it using the SBOM CLI tool
 - check that the contents of the SBOM are complete enough to reflect our build (with SHAs, tool versions etc) and contain all the information required to reproduce a build (so that it is binary identical)
 - adapt an existing or develop a new Jenkins pipeline script to take an SBOM artifact as input, to launch a new build, which would be binary identical to the build that the SBOM originated from
 
