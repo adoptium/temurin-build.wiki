@@ -24,4 +24,5 @@ When a new jdk release is created upstream eg.jdk-19, a new upstream repo is bra
 
 Resolve any conflicts if needed.
 
+6. Then follow instructions here for updating the pipeline job generators: https://github.com/adoptium/temurin-build/wiki/Setting-up-new-build-jobs,-mirrors,...-when-a-new-openjdk-version-is-branched-from-jdk(head)#create-pipeline_jobs_generator_jdknn-job-and-configuration
 
