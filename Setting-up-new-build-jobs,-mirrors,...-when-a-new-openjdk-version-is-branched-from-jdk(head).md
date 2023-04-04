@@ -63,6 +63,7 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 2. Duplicate an existing job: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk17u/ and name pipeline_jobs_generator_jdkNN
 3. Change JAVA_VERSION parameter to "jdkNN"
 4. Build the pipeline_jobs_generator_jdkNN job, and ensure the new pipeline build jobs are created: https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/
+5. Replicate for the evaluation_ and release_ pipeline_jobs_generator's as well.
 
 ## Run a test pipeline build
 1. Build the newly generate pipeline job : https://ci.adoptopenjdk.net/job/build-scripts/job/openjdkNN-pipeline/
