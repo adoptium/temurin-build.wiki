@@ -24,9 +24,9 @@ Verify repository populated successfully with branch "master".
 
 `git checkout -b dev origin/master`
 
-`vi README.JAVASE`
+Apply "Adoptium" patches, "Files changed" => https://github.com/adoptium/jdk/compare/master...dev
 
-Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit changes and push:
+Commit changes and push:
 
 `git push origin dev`
 
@@ -34,7 +34,9 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 
 `git checkout -b release origin/master`
 
-Apply "Adoptium" patches => https://github.com/adoptium/jdk/compare/master...dev
+Apply "Adoptium" patches, "Files changed" => https://github.com/adoptium/jdk/compare/master...release
+
+Commit changes and push:
 
 `git push origin release`
 
