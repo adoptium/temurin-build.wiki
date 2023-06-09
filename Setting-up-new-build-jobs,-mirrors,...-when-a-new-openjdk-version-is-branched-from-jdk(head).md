@@ -52,7 +52,7 @@ Commit changes and push:
 
 8. Build the new git-skara-jdkNN job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
 
-9. If "main" branch was auto-created: Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
+9. If "main" branch was auto-created as "default" branch: Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
 
 ## Ensure the temurinNN-binaries repository is created
 1. Does https://github.com/adoptium/temurinNN-binaries exist?
