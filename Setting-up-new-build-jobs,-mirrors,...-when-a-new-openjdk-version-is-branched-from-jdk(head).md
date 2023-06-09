@@ -20,7 +20,11 @@ Verify repository populated successfully with branch "master".
 
 3. Delete any upstream "pr/nn" branches
 
-4. Create the "dev" branch with necessary patches:
+4. Clone the new adoptium repo:
+
+git clone git@github.com:adoptium/jdkNN.git
+
+5. Create the "dev" branch with necessary patches:
 
 `git checkout -b dev origin/master`
 
@@ -30,7 +34,7 @@ Commit changes and push:
 
 `git push origin dev`
 
-5. Create the "release" branch with necessary patches:
+6. Create the "release" branch with necessary patches:
 
 `git checkout -b release origin/master`
 
@@ -40,15 +44,15 @@ Commit changes and push:
 
 `git push origin release`
 
-6. Create the skara mirror job:
+7. Create the skara mirror job:
   - Duplicate existing job https://ci.adoptopenjdk.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdk/
   - Name git-skara-jdkNN, also edit Build->Execute shell command to call:
 
 `bash ./skaraMirror.sh jdkNN`
 
-7. Build the new git-skara-jdkNN job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
+8. Build the new git-skara-jdkNN job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
 
-8. Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
+9. Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
 
 ## Ensure the temurinNN-binaries repository is created
 1. Does https://github.com/adoptium/temurinNN-binaries exist?
