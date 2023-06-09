@@ -82,9 +82,6 @@ Commit changes and push:
 1. Build the newly generate pipeline job : https://ci.adoptopenjdk.net/job/build-scripts/job/openjdkNN-pipeline/
 2. Verify all build successfully
 
-## Update website-v2 to support jdkNN
-1. https://github.com/adoptium/website-v2
-
 ## Update refactor_openjdk_release_tool to support jdk new head version
 1. Go to Configure for job https://ci.adoptopenjdk.net/job/build-scripts/job/release/job/refactor_openjdk_release_tool/ and add the new jdk head to the VERSION choices parameter
 2. Create an Eclipse Help Desk issue to create the new jdk head binaries repo, base on previous, eg.https://github.com/adoptium/temurin19-binaries (eg.https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/1504)
