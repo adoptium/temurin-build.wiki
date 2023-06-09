@@ -34,9 +34,7 @@ Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit
 
 `git checkout -b release origin/master`
 
-`vi README.JAVASE`
-
-Add content from: https://github.com/adoptium/jdk/blob/dev/README.JAVASE. Commit changes and push:
+Apply "Adoptium" patches => https://github.com/adoptium/jdk/compare/master...dev
 
 `git push origin release`
 
