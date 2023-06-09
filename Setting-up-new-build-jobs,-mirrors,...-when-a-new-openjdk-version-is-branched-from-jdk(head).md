@@ -3,10 +3,13 @@ Prerequistes:
 * Access to Jenkins utils jobs: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/
 
 ## Create the new adoptium mirror
-1. Request from the Eclipse Help Desk a new adoptium github repository is created:
-  - New repository: https://github.com/adoptium/jdk\<NN\>
-  - Access permissions should be the same as existing repostories, eg.copy https://github.com/adoptium/jdk18u
-  - Example Help Desk issue: https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/1405
+1. OLD use "otterdog" below...: Request from the Eclipse Help Desk a new adoptium github repository is created:
+  - OLD: New repository: https://github.com/adoptium/jdk\<NN\>
+  - OLD: Access permissions should be the same as existing repostories, eg.copy https://github.com/adoptium/jdk18u
+  - OLD: Example Help Desk issue: https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/1405
+
+1. Create the new adoptium github repository using **otterdog**, see: https://github.com/adoptium/ci-jenkins-pipelines/issues/717#issuecomment-1584354164
+
 2. Once the new repository has been created, populate it with a mirror of the upstream openjdk repository:
 
 `git clone --mirror git@github.com:openjdk/jdkNN.git`
@@ -90,3 +93,5 @@ Commit changes and push:
 1. Go to Configure for job https://ci.adoptopenjdk.net/job/build-scripts/job/release/job/refactor_openjdk_release_tool/ and add the new jdk head to the VERSION choices parameter
 2. Create an Eclipse Help Desk issue to create the new jdk head binaries repo, base on previous, eg.https://github.com/adoptium/temurin19-binaries (eg.https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/1504)
 
+
+***
