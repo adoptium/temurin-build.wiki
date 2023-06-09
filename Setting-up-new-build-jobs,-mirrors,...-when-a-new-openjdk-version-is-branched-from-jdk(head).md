@@ -60,9 +60,10 @@ Commit changes and push:
 3. Create README.md based on https://github.com/adoptium/temurin18-binaries/README.md
 
 ## If jdk(head) has forked to next jdk version, generate new jdk(head) build jobs
-1. Update JAVA_VERSION in build job generator https://ci.adoptium.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk/ to the new jdk version
-2. Run the updated pipeline_jobs_generator_jdk
-3. Repeat for the evaluation_ pipeline_jobs_generator as well.
+1. Create the new jdkNN head pipeline config, eg:https://github.com/adoptium/ci-jenkins-pipelines/pull/720
+2. Update JAVA_VERSION in build job generator https://ci.adoptium.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk/ to the new jdk version
+3. Run the updated pipeline_jobs_generator_jdk
+4. Repeat for the evaluation_ pipeline_jobs_generator as well.
 
 ## Create pipeline_jobs_generator_jdkNN job and configuration
 1. Create the pipeline job configuration: https://github.com/adoptium/ci-jenkins-pipelines/tree/master/pipelines/jobs/configurations , using the previous version file contents as a basis:
