@@ -1,3 +1,6 @@
+THIS PAGE IS SUPERCEDED BY THE INFORMATION IN THE TEMURIN-BUILD FAQ at https://github.com/adoptium/temurin-build/blob/master/FAQ.md#what-are-the-prerequisites-for-a-system-used-for-builds
+
+
 # Minimum OS levels for AdoptOpenJDK binaries
 
 (Related issue for this page: https://github.com/AdoptOpenJDK/openjdk-website/issues/161)
