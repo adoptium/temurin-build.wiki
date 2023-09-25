@@ -3,7 +3,24 @@ When a new jdk release is created upstream eg.jdk-19, a new upstream repo is bra
 
 # How?
 1. Pre-req: You must have "write/push" access to the jdkNN github rep[ositories.
-2. Request a new "empty repo" from the Eclipse Help Desk, requesting a new empty https://github.com/adoptium/jdkNNu repository using the same team permissions as previous versions, eg:https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/2083
+2. Create the new mirror jdkNNu repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like:
+
+`    orgs.newRepo('jdk20u') {`
+
+`      allow_update_branch: false,`
+
+`      default_branch: "master",`
+
+`      dependabot_security_updates_enabled: true,`
+
+`      secret_scanning: "disabled",`
+
+`      secret_scanning_push_protection: "disabled",`
+
+`      web_commit_signoff_required: false,`
+
+`    },
+
 3. Duplicate the jdkNN mirror to the new jdkNNu mirror repository:
 
 `git clone --bare https://github.com/adoptium/jdkNN`
