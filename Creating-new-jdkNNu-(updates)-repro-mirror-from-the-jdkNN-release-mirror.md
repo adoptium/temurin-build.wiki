@@ -19,7 +19,7 @@ When a new jdk release is created upstream eg.jdk-19, a new upstream repo is bra
 
 `      web_commit_signoff_required: false,`
 
-`    },
+`    },`
 
 3. Duplicate the jdkNN mirror to the new jdkNNu mirror repository:
 
