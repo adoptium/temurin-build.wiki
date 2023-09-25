@@ -3,20 +3,26 @@ Prerequistes:
 * Access to Jenkins utils jobs: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/
 
 ## Create the new adoptium mirror
-1. OLD use "otterdog" below...: Request from the Eclipse Help Desk a new adoptium github repository is created:
-  - OLD: New repository: https://github.com/adoptium/jdk\<NN\>
-  - OLD: Access permissions should be the same as existing repostories, eg.copy https://github.com/adoptium/jdk18u
-  - OLD: Example Help Desk issue: https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/1405
+1. Create the new mirror jdkNN repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like:
 
-1. Create the new adoptium github repository using **otterdog**, see: https://github.com/adoptium/ci-jenkins-pipelines/issues/717#issuecomment-1584354164
+```
+    orgs.newRepo('jdk21') {
+      allow_update_branch: false,
+      default_branch: "master",
+      dependabot_security_updates_enabled: true,
+      secret_scanning: "disabled",
+      secret_scanning_push_protection: "disabled",
+      web_commit_signoff_required: false,
+    },
+```
 
 2. Once the new repository has been created, populate it with a mirror of the upstream openjdk repository:
 
-`git clone --mirror git@github.com:openjdk/jdkNN.git`
-
-`cd jdkNN.git`
-
-`git push --mirror git@github.com:adoptium/jdkNN.git`
+```
+git clone --mirror git@github.com:openjdk/jdkNN.git
+cd jdkNN.git
+git push --mirror git@github.com:adoptium/jdkNN.git
+```
 
 Ignore any errors attempting to push to branch "main".
 Verify repository populated successfully with branch "master".
@@ -25,33 +31,45 @@ Verify repository populated successfully with branch "master".
 
 4. Clone the new adoptium repo:
 
+```
 git clone git@github.com:adoptium/jdkNN.git
+```
 
 5. Create the "dev" branch with necessary patches:
 
-`git checkout -b dev origin/master`
+```
+git checkout -b dev origin/master
+```
 
 Apply "Adoptium" patches, "Files changed" => https://github.com/adoptium/jdk/compare/master...dev
 
 Commit changes and push:
 
-`git push origin dev`
+```
+git push origin dev
+```
 
 6. Create the "release" branch with necessary patches:
 
-`git checkout -b release origin/master`
+```
+git checkout -b release origin/master
+```
 
 Apply "Adoptium" patches, "Files changed" => https://github.com/adoptium/jdk/compare/master...release
 
 Commit changes and push:
 
-`git push origin release`
+```
+git push origin release
+```
 
 7. Create the skara mirror job:
   - Duplicate existing job https://ci.adoptopenjdk.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdk/
   - Name git-skara-jdkNN, also edit Build->Execute shell command to call:
 
-`bash ./skaraMirror.sh jdkNN`
+```
+bash ./skaraMirror.sh jdkNN
+```
 
 8. Build the new git-skara-jdkNN job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
 
@@ -59,8 +77,21 @@ Commit changes and push:
 
 ## Ensure the temurinNN-binaries repository is created
 1. Does https://github.com/adoptium/temurinNN-binaries exist?
-2. If not create an Eclipse Help Desk issue to create a new repository using [temurin18-binaries](https://github.com/adoptium/temurin18-binaries) as an example for permissions.
-3. Create README.md based on https://github.com/adoptium/temurin18-binaries/README.md
+2. If not create using "otterdog": https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like:
+
+```
+    orgs.newRepo('temurin22-binaries') {
+      allow_merge_commit: true,
+      allow_update_branch: false,
+      delete_branch_on_merge: false,
+      dependabot_security_updates_enabled: true,
+      description: "Temurin 22 binaries",
+      has_issues: false,
+      web_commit_signoff_required: false,
+    },
+```
+
+3. Create README.md based on https://github.com/adoptium/temurin17-binaries/README.md
 
 ## If jdk(head) has forked to next jdk version, generate new jdk(head) build jobs
 1. Create the new jdkNN head pipeline config, eg:https://github.com/adoptium/ci-jenkins-pipelines/pull/720
