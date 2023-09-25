@@ -7,12 +7,12 @@ When a new jdk release is created upstream eg.jdk-19, a new upstream repo is bra
 
 ```
     orgs.newRepo('jdk20u') {
-    allow_update_branch: false,
-    default_branch: "master",
-    dependabot_security_updates_enabled: true,
-    secret_scanning: "disabled",
-    secret_scanning_push_protection: "disabled",
-    web_commit_signoff_required: false,
+      allow_update_branch: false,
+      default_branch: "master",
+      dependabot_security_updates_enabled: true,
+      secret_scanning: "disabled",
+      secret_scanning_push_protection: "disabled",
+      web_commit_signoff_required: false,
     },
 ```
 
