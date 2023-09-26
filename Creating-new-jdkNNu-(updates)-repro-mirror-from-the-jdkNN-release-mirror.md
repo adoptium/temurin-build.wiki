@@ -40,5 +40,13 @@ cd mirror-scripts.git
 
 Resolve any conflicts if needed.
 
-6. Then follow instructions here for updating the pipeline job generators: https://github.com/adoptium/temurin-build/wiki/Setting-up-new-build-jobs,-mirrors,...-when-a-new-openjdk-version-is-branched-from-jdk(head)#create-pipeline_jobs_generator_jdknn-job-and-configuration
+6. Rename the existing skara mirror job jdkNN to jdkNNu:
+  - Rename existing job https://ci.adoptopenjdk.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdkNN/
+  - Name git-skara-jdkNNu, also edit Build->Execute shell command to call:
+
+```
+bash ./skaraMirror.sh jdkNNu
+```
+
+7. Then follow instructions here for updating the pipeline job generators: https://github.com/adoptium/temurin-build/wiki/Setting-up-new-build-jobs,-mirrors,...-when-a-new-openjdk-version-is-branched-from-jdk(head)#create-pipeline_jobs_generator_jdknn-job-and-configuration
 
