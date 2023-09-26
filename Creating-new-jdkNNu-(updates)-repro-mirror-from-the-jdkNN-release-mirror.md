@@ -6,7 +6,8 @@ When a new jdk release is created upstream eg.jdk-19, a new upstream repo is bra
 2. Create the new mirror jdkNNu repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like:
 
 ```
-    orgs.newRepo('jdk20u') {
+    orgs.newRepo('jdk21u') {
+      auto_init: false,
       allow_update_branch: false,
       default_branch: "master",
       dependabot_security_updates_enabled: true,
