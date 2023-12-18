@@ -116,5 +116,9 @@ bash ./skaraMirror.sh jdkNN
 ## Update refactor_openjdk_release_tool to support jdk new head version
 1. Go to Configure for job https://ci.adoptopenjdk.net/job/build-scripts/job/release/job/refactor_openjdk_release_tool/ and add the new jdk head to the VERSION choices parameter
 
+## Update daily Slack status job with new jdkNN status
+1. Go to Configure for job https://ci.adoptium.net/view/Tooling/job/nightlyBuildAndTestStats_temurin/configure
+2. Add "jdkNN" to FEATURE_RELEASES
+3. Update TIP_RELEASE with new "head" version
 
 ***
