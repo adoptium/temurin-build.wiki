@@ -3,25 +3,33 @@ Prerequistes:
 * Access to Jenkins utils jobs: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/
 
 ## Create the new adoptium mirror
-1. Create the new mirror jdkNN repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like:
+
+1. Create the new mirror jdkNN repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like this is we're transititioning from a jdkNN to jdkNNu source mirror:
 
 ```
-    orgs.newRepo('jdk21') {
-      allow_update_branch: false,
-      default_branch: "master",
-      dependabot_security_updates_enabled: true,
-      secret_scanning: "disabled",
-      secret_scanning_push_protection: "disabled",
-      web_commit_signoff_required: false,
-    },
+ newMirrorRepo('jdkNNu') {},
 ```
+Or for a new major version after upstream forks:
+```
+ newMirrorRepo('jdkNN') {},
+```
+You can also use the same otterdog PR to create the new binaries repository in the second case - see the example piece of code later in the file.
 
-2. Once the new repository has been created, populate it with a mirror of the upstream openjdk repository:
+2. Once the new repository has been created, populate it with a mirror of either the upstream openjdk repository (new release) or the existing adoptium one (transition from jdkNN to jdkNNu:
 
 ```
-git clone --mirror git@github.com:openjdk/jdkNN.git
+git clone --mirror git@github.com:openjdk/jdkNN[u].git
+cd jdkNN[u].git
+git push --mirror git@github.com:adoptium/jdkNN[u].git
+```
+or
+```
+git clone --bare https://github.com/adoptium/jdkNN
 cd jdkNN.git
-git push --mirror git@github.com:adoptium/jdkNN.git
+git push --mirror git@github.com:adoptium/jdkNNu.git
+```
+
+3. If you are moving from a jdkNN mirror to jdkNNu, clone the existing one with:
 ```
 
 Ignore any errors attempting to push to branch "main".
@@ -32,7 +40,7 @@ Verify repository populated successfully with branch "master".
 4. Clone the new adoptium repo:
 
 ```
-git clone git@github.com:adoptium/jdkNN.git
+git clone git@github.com:adoptium/jdkNN[u].git
 ```
 
 5. Create the "dev" branch with necessary patches:
@@ -55,7 +63,7 @@ git push origin dev
 git checkout -b release origin/master
 ```
 
-Apply "Adoptium" patches, "Files changed" => https://github.com/adoptium/jdk/compare/master...release
+Apply "Adoptium" patches, "Files changed" => https://github.com/adoptium/jdk/compare/master...release. This should include, as a minimum, the mandatory `README.JAVASE` file.
 
 Commit changes and push:
 
@@ -70,6 +78,7 @@ git push origin release
 ```
 bash ./skaraMirror.sh jdkNN
 ```
+This can also be done manually by running the script after cloning https://github.com/adoptium/mirror-scripts
 
 8. Build the new git-skara-jdkNN job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
 
