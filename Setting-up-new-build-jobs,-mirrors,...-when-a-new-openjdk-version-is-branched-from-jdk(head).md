@@ -9,11 +9,11 @@ Once shipped upstream moves to development of updates for the following .0.N upd
 
 Prerequistes:
 * Write access to be able to push to the Adoptium mirror repositories (permission group ???).
-* Access to Jenkins utils jobs: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/
+* Access to Jenkins utils jobs which generate the pipelines: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/
 
 ## Create the new adoptium mirror
 
-1. Create the new mirror jdkNN repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like this is we're add a `u` repository:
+1. Create the new mirror jdkNN repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like this is we're add a `u` repository (note: archive the original if you're creating the `u` version - [sample PR](https://github.com/adoptium/.eclipsefdn/pull/52)):
 ```
  newMirrorRepo('jdkNNu') {},
 ```
@@ -21,7 +21,11 @@ Or for a non-u repository:
 ```
  newMirrorRepo('jdkNN') {},
 ```
-You can also use the same otterdog PR to create the new binaries repository in the second case - see the example piece of code later in the file.
+You can also use the same otterdog PR to create the new binaries repository in the second case - see the example piece of code later in the file. 
+Also note that that after the mirror is created it can take up to three hours for the permissions to start working if you need to do it manually.
+
+<details>
+<summary>Steps 3-6 are no longer required to be run manually and the first run of the skara mirror jobs will populate the repository</summary>
 
 2. Once the new repository has been created, populate it with a mirror of either the upstream openjdk repository (non-`u` release) or the existing adoptium one (`u` release):
 
@@ -76,6 +80,8 @@ Commit changes and push:
 git push origin release
 ```
 
+</details>
+
 7. Create the skara mirror job:
   - Duplicate existing job from within : https://ci.adoptium.net/view/git-mirrors/job/git-mirrors/job/adoptium (typically [git-skara-jdk](https://ci.adoptium.net/view/git-mirrors/job/git-mirrors/job/adoptium/job/git-skara-jdk/))
   - Name git-skara-jdkNN[u], also edit Build->Execute shell command to call:
@@ -85,7 +91,8 @@ bash ./skaraMirror.sh jdkNN[u]
 ```
 This can also be done manually by running the script after cloning https://github.com/adoptium/mirror-scripts
 
-8. Build the new git-skara-jdkNN[u] job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct.
+8. Build the new git-skara-jdkNN[u] job. It should now mirror any new upstream openjdk commits to master, merge with dev, and create the release branch. Verify the job completes successfully and the repository content looks correct. The first time you run it you may get a message `fatal: no such branch/commit 'master'` - this [should go away on the next run
+](https://github.com/adoptium/temurin/issues/28#issuecomment-2039660925).
 
 9. If "main" branch was auto-created as "default" branch: Raise an Eclipse Help Desk issue to change the "default" branch to "master", and to delete the "main" branch.
 
@@ -139,11 +146,11 @@ This can also be done manually by running the script after cloning https://githu
 
 # Create or update release trigger jobs
 
-If we have created a mirror for a new major release, it will need a release trigger job to be able to detect and build new tags, which we build and ship [early access builds](https://adoptium.net/blog/2023/08/early-access-builds/) from.
+If we have created a mirror for a new major release, it will need a release trigger job to be able to detect and build new tags, which we build and ship [early access builds](https://adoptium.net/en-GB/blog/2024/02/early-access-builds-feb2024/) from.
 
 The jobs which run these builds are in the [utils](https://ci.adoptium.net/job/build-scripts/job/utils/) folder on jenkins and are named `releaseTrigger_XXea`.
 
-- If you are transitioning from a non=`u` to a `u` repository, then you can simply update the `MIRROR_REPO` reference in the job to the `jdkNN` repository to `jdkNNu`. The binaries repository will be unchanged.
+- If you are transitioning from a non=`u` to a `u` repository, then you can simply update the `MIRROR_REPO` reference in the job to the `jdkNN` repository to `jdkNNu`. Do NOT add the `u` to the `JAVA_VERSION` parameter. The binaries repository will be unchanged as it never has the `u` suffix in the name.
 - If you are creating a new major non-`u` version, then you should create a copy of the old releaseTrigger jobs with the new version number, and then update all references to the old version to the new one, including the temurin-binariesNN repository.
 
 ***
