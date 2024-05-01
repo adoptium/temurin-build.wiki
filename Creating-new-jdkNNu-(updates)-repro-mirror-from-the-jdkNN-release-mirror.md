@@ -6,11 +6,14 @@ When a new jdk release is created upstream eg.jdk-19, a new upstream repo is bra
 
 # How?
 1. Pre-req: You must have "write/push" access to the jdkNN github repositories.
-2. Create the new mirror jdkNNu repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like:
+2. Create the new mirror jdkNNu repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like this (Sample PR). If creating a jdkNNu, also archive the origin jdkXX release ([Sample PR](https://github.com/adoptium/.eclipsefdn/pull/52)):
 
 ```
     newMirrorRepo('jdkNNu') {},
 ```
+
+<details>
+<summary>Steps 3-6 are no longer required to be run manually and the first run of the [skara mirror jobs](https://ci.adoptium.net/job/git-mirrors/job/adoptium/) should populate the repository</summary>
 
 3. Duplicate the jdkNN mirror to the new jdkNNu mirror repository:
 
@@ -34,6 +37,8 @@ cd mirror-scripts.git
 ```
 
 Resolve any conflicts if needed.
+
+</details>
 
 6. Rename the existing skara mirror job jdkNN to jdkNNu:
   - Rename existing job https://ci.adoptopenjdk.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdkNN/
