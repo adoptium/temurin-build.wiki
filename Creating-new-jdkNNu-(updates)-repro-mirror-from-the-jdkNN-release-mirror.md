@@ -1,4 +1,4 @@
-NOTE: THIS PAGE IS NOW SUPERCEDED BY https://github.com/adoptium/temurin-build/wiki/Setting-up-new-build-jobs,-mirrors,...-when-a-new-openjdk-version-is-branched-from-jdk(head)
+## NOTE: THIS PAGE IS NOW SUPERCEDED BY https://github.com/adoptium/temurin-build/wiki/Setting-up-new-build-jobs,-mirrors,...-when-a-new-openjdk-version-is-branched-from-jdk(head)
 
 
 # When and why?
