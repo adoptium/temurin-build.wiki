@@ -140,7 +140,7 @@ If we have created a mirror for a new major release, it will need a release trig
 
 The jobs which run these builds are in the [utils](https://ci.adoptium.net/job/build-scripts/job/utils/) folder on jenkins and are named `releaseTrigger_XXea`.
 
-- If you are transitioning from a non=`u` to a `u` repository, then you can simply update the `MIRROR_REPO` reference in the job to the `jdkNN` repository to `jdkNNu`. Do NOT add the `u` to the `JAVA_VERSION` parameter. The binaries repository will be unchanged as it never has the `u` suffix in the name.
+- If you are transitioning from a non-`u` (jdk(head) version branch) to a `u` updates repository, then you can simply update the `MIRROR_REPO` reference in the job from the `jdk`(head) repository to the new `jdkNNu` updates mirror repository. Do NOT add the `u` to the `JAVA_VERSION` parameter. The binaries repository will be unchanged as it never has the `u` suffix in the name.
 - If you are creating a new major non-`u` version, then you should create a copy of the old releaseTrigger jobs with the new version number, and then update all references to the old version to the new one, including the temurin-binariesNN repository.
 
 ***
