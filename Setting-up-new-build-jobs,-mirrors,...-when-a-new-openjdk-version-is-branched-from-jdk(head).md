@@ -131,8 +131,8 @@ This can also be done manually by running the script after cloning https://githu
 
 ## Update daily Slack status job with new jdkNN status
 1. Go to Configure for job https://ci.adoptium.net/view/Tooling/job/nightlyBuildAndTestStats_temurin/configure
-2. Add "jdkNN" to FEATURE_RELEASES
-3. Update TIP_RELEASE with new "head" version
+2. For Add or Update to `u` "jdkNN[u]" in FEATURE_RELEASES
+3. Update TIP_RELEASE with new "head" jdkNN version
 
 # Create or update release trigger jobs
 
