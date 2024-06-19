@@ -101,6 +101,8 @@ This can also be done manually by running the script after cloning https://githu
 ## If jdk(head) has branched to next jdk version (a non-`u` release) generate new jdk(head) build jobs
 1. Create the new jdkNN head pipeline config, eg:https://github.com/adoptium/ci-jenkins-pipelines/pull/859/files
   - Create jdkNN.groovy
+  - Create jdkNN_evaluation.groovy
+  - Create jdkNN_release.groovy
   - Create jdkNN_pipeline_config.groovy
   - Create PR and merge
 2. Update JAVA_VERSION in build job generator https://ci.adoptium.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk/ to the new jdk version
