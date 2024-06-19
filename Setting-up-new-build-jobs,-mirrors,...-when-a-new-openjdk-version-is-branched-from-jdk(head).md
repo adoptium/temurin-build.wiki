@@ -11,6 +11,16 @@ Prerequistes:
 * Write access to be able to push to the Adoptium mirror repositories (permission group ???).
 * Access to Jenkins utils jobs which generate the pipelines: https://ci.adoptopenjdk.net/job/build-scripts/job/utils/
 
+## Update the jdk(head) adoptium mirror to mirror the new jdkNN version branch - Scenario 1 (non-`u` repository)
+
+1. Edit the existing adoptium mirror Jenkins job configuration "shell script": https://ci.adoptium.net/view/git-mirrors/job/git-mirrors/job/adoptium/job/git-skara-jdk/configure, "Build Steps" - "Execute shell" content. Update the "branches" variable to have the new jdkNN version branch to be mirrored:
+
+```
+branches="master jdk23 jdkNN"
+```
+
+2. Save, and run the update job to mirror the new jdkNN version branch.
+
 ## Create the new adoptium mirror - Scenario 2 (`u` repository)
 
 1. Create the new mirror jdkNNu repository using otterdog: https://github.com/adoptium/.eclipsefdn Create a new PR for file https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet and add a definition like this is we're add a `u` repository:
