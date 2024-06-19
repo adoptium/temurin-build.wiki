@@ -113,6 +113,8 @@ This can also be done manually by running the script after cloning https://githu
 ## Create pipeline_jobs_generator_jdkNN[u] job and configuration
 1. For `u` version, create the jdkNNu pipeline job configuration: https://github.com/adoptium/ci-jenkins-pipelines/tree/master/pipelines/jobs/configurations, using the previous jdkNN version file contents as a basis:
   - Rename jdkNN.groovy to jdkNNu.groovy
+  - Rename jdkNN_evaluation.groovy to jdkNNu_evaluation.groovy
+  - Rename jdkNN_release.groovy to jdkNNu_release.groovy
   - Rename jdkNN_pipeline_config.groovy to jdkNNu_pipeline_config.groovy
   - Create PR and merge
 2. Duplicate an existing job: eg.https://ci.adoptopenjdk.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk17u/ and name pipeline_jobs_generator_jdkNN[u]
