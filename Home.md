@@ -3,6 +3,7 @@ Welcome to the openjdk-build wiki!
 # General Information
 
 * [[Getting Started...]]
+* [[Adoptium Agile Guidelines]]
 * [[Other OpenJDK Build Efforts to integrate]]
 * [[Differences between Adopt OpenJDK binaries and Oracle JDK Binaries]]
 * [[CPU and/or PSU Levels we build to]]
