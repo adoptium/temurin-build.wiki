@@ -3,7 +3,7 @@ The Adoptium community aligns its development and processes using the "Agile" me
 * Community work is tracked within "Quarterly" Adoptium "github Projects", which are broken down into 2 week planned iterations : [Adoptium Plans](https://github.com/orgs/adoptium/projects?query=is%3Aopen)
 * Issues that have not been planned for a given quarterly project yet are added to the [Adoptium Backlog](https://github.com/orgs/adoptium/projects/37) project. Issues are then moved from the backlog into a quarterly plan when that work is planned or commenced.
 * Epics vs Sub-tasks/Issues:
-  * When creating new large items (Epics), the description should include a checkbox list of the broken down "sub-tasks" that are known at that time, these can be added/changed later if needed. Github will then track the completion of those sub-tasks for the epic as a whole.
+  * When creating new large items (Epics), the title should include the prefix "EPIC: ...", and the description should include a checkbox list of the broken down "sub-tasks" that are known at that time, these can be added/changed later if needed. Github will then track the completion of those sub-tasks for the epic as a whole.
   * The epic sub-tasks initially can be just the checkbox description, but at a later stage each should have an issue created to encompass the work.
   * Epics are not themselves planned into an iteration, only it's sub-task/issues
   * Epics do not have story points, only it's sub-task/issues have story points
