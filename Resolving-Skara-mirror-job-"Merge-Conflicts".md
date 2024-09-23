@@ -21,7 +21,7 @@ So for example for jdk8u:
 It should fail with the merge conflict the same as the jenkins job.
 Most likely common/autoconf/generated-configure.sh.
 
-3. The merge conflict will typically either come from trying to merge a new master branch tag into the release branch, or the merge of the master HEAD into the dev branch. Handle each of these scenarios as follows.
+3. The merge conflict will typically either come from trying to merge a new master branch tag into the release branch, **or** the merge of the master HEAD into the dev branch. Handle each of these scenarios as follows.
 
 ### Conflict during new tag merge into "release" branch, message: "Merging build tag \<TAG\> into release branch"
 
