@@ -3,7 +3,7 @@ Occasionally the [git-skara-REPO](https://ci.adoptopenjdk.net/view/git-mirrors/j
 The likely cause is an adoptium patch which causes a re-gen of this file, conflicts with an upstream change.
 
 ## Prereqs
-* Write(push) authority to the mirror repo: https://github.com/adoptium/aarch32-jdk8u
+* Write(push) authority to the given mirror repo, eg: https://github.com/adoptium/jdk8u
 
 ## Solution
 1. Clone mirror-scripts:
