@@ -88,3 +88,5 @@ git merge -m"Merging latest patches from release branch" "origin/release"
 ```
 git push origin dev
 ```
+
+5. Now return to the mirror-scripts base directory and re-run the skaraMirror.sh again to see if it now succeeds, if not there is probably another conflict, thus repeat.
