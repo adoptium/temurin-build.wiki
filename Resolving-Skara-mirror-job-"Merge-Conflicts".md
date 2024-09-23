@@ -8,7 +8,10 @@ The likely cause is an adoptium patch which causes a re-gen of this file, confli
 ## Solution
 1. Clone mirror-scripts:
 
-`git clone https://github.com/adoptium/mirror-scripts.git`
+```
+git clone https://github.com/adoptium/mirror-scripts.git
+cd mirror-scripts
+```
 
 2. Run the mirror script as run by the mirror job. Check the job Configuration Build Steps->Shell execute command, eg.https://ci.adoptium.net/view/git-mirrors/job/git-mirrors/job/adoptium/job/git-skara-jdk8u/configure, but for the required Skara job.
 So for example for jdk8u:
