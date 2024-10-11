@@ -36,7 +36,7 @@ Wait for Red Hat/Oracle to push the GA code to GitHub and announce availability:
 During the week before release, the Release Champion makes changes in preparation for the release:
 
 - Update [releaseVersions](https://github.com/adoptium/ci-jenkins-pipelines/blob/master/pipelines/build/regeneration/release_pipeline_generator.groovy#L10) with correct incoming release versions.
-- Update https://github.com/adoptium/mirror-scripts/blob/master/releasePlan.cfg with the expected tags, for more details see [Skara repos and processes](https://github.com/adoptium/mirror-scripts/tree/master#skara-repos-and-processes).
+- Update [`releasePlan.cfg`](https://github.com/adoptium/mirror-scripts/blob/master/releasePlan.cfg) with the expected tags, for more details see [Skara repos and processes](https://github.com/adoptium/mirror-scripts/tree/master#skara-repos-and-processes).
 
 #### Branching message for build related repositories
 
