@@ -8,8 +8,8 @@ Don't be scared off by this document! If you already understand the stuff in th
 
 ### Non-Oracle (usually Red Hat) maintained OpenJDK Quarterly Patch Set Update (PSU)
 
-- Maintainers work on quarterly update fixes for the next update, in the head stream of the updates repository e.g. <https://hg.openjdk.java.net/jdk-updates/jdk11u>
-- Fixes for the subsequent update are developed in the `dev` stream e.g. <https://hg.openjdk.java.net/jdk-updates/jdk11u-dev/>
+- Maintainers work on quarterly update fixes for the next update, in the head stream of the updates repository e.g. <https://github.com/openjdk/jdk11u>
+- Fixes for the subsequent update are developed in the `dev` stream e.g. <https://github.com/openjdk/jdk11u-dev>
 - Regular builds are tagged every week or so, e.g. `jdk-11.0.5+6`
 - Eventually after final testing it comes to general availability (GA) day for the update, at this point any fixes from the Vulnerability Group are merged with the final GA build, and tagged, e.g. `jdk-11.0.5+10`, `jdk-11.0.5-ga`
 
