@@ -44,7 +44,9 @@ During the week before release, the Release Champion makes changes in preparatio
 
 Post the below message to the [#build](https://adoptium.slack.com/archives/C09NW3L2J) & [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channels in Slack:
 
-`In Preparation for next weeks release, I'm proposing to branch the following repositories, in order that this branch becomes the baseline for the release. Shout now if you need to get any PRs merged for the release, as today is the last day, the following repositories will be branched: ( temurin-build, ci-jenkins-pipelines, jenkins-helper).`
+```text
+In Preparation for next weeks release, I'm proposing to branch the following repositories, in order that this branch becomes the baseline for the release. Shout now if you need to get any PRs merged for the release, as today is the last day, the following repositories will be branched: ( temurin-build, ci-jenkins-pipelines, jenkins-helper).
+```
 
 #### Create release branch on below repositories:
 
@@ -58,23 +60,25 @@ These branches should be named according to the following format (vYYYY.MM.NN) ,
 
 If anything needs to be merged into the new branch, it should typically be merged into master, then a `git cherry-pick` operation should be done to create a new PR against the release branch. This can typically be merged without further approval.
 
-#### Code Freeze message
+#### Code Freeze
 
 Paste the below message into the [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channel in Slack:
 
-With under a week to go until releases, we are entering a lockdown period for the `master` branches in the following repositories: github-release-scripts, containers, installer, and mirror-scripts. The temurin-build, ci-jenkins-pipelines and jenkins-helper master branches are still open for work, however the release branch will be under code-freeze management.
+```text
+With under a week to go until releases, we are entering a lockdown period for the `master` branches in the following repositories: github-release-scripts, containers, installer, and mirror-scripts. The temurin-build, ci-jenkins-pipelines and jenkins-helper master branches are still open for work, however the release branch will be under code-freeze management
+```
 
-If you need to submit a pr for any of these repos during this period, you should:
+If you need to submit a pull request  for any of these repos during this period, you should utilise the code-freeze bot which the release manager should have already enabled.
 
-- Add a comment saying “Approval to merge during the lockdown cycle please” and post in the appropriate slack channel for awareness. This can be done before the PR is finalised.
-- Add a note into this channel saying you are requesting the approval with a link to the comment in the first bullet point.
-- The comment should have approval from at least one build committer and one PMC member to indicate that they agree it is critical that it goes in.
-- The PR can be merged after 2 hours of the post going into the build channel (to give people time to object). This delay may be skipped in cases where the delay will result in something breaking within that time.
+> [!NOTE]
+> Only include "critical" fixes (i.e. those which will otherwise cause a build break or other problem which will prevent shipping the release builds).
+> This stops last minute changes going in, which may destabilise things. "installer" repo might have exception due to the fact it requires new version of build.
 
-Only include "critical" fixes (i.e. those which will otherwise cause a build break or other problem which will prevent shipping the release builds).
-This stops last minute changes going in, which may destabilise things. "installer" repo might have exception due to the fact it requires new version of build.
-If a change has to go in during this "lockdown" period it should be done by posting a comment saying "Requesting approval to merge during the lockdown period. Please thumbs up the comment to approve" in Slack [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channel.
-If two committers into the repository express approval then the change can be merged during the lockdown period.
+1. When a pull request has been raised, the code-freeze bot will automatically add a merging block by by requesting changes.
+1. Once the pull request is ready to be merged, trigger the bot by typing `/merge` in the pull request as a comment. Anyone can do this although it's recommended that only the author or a PMC member trigger this flow.
+1. The bot will then automatically add a message in the [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channel prompting PMC members to approve the mid-release merge.
+1. PMC members will be able to approve this by typing `/approve` in the pull request as a comment.
+1. Once two PMC members have approved this, the bot will remove the block and the pull request is safe to be merged.
 
 #### Enable code-freeze on the build repositories
 
@@ -159,7 +163,8 @@ Add a banner to the website to indicate that the releases are coming in the near
 
 In order to reduce time to GA, we have automated triggers to ensure that the GA build pipelines are triggered as soon as the GA tags come out so it does not rely on one of the Adoptium team members watching it and kicking them off manually. These examples use JDK17 - adjust for the version you're interested in.
 
-Note that while the generated pipelines will include a configuration for `x32Windows` we should manually disable that before the triggers run to avoid those taking CPU time away from the x64 machines. The pipelines should be re-triggered with ONLY the `x32Windows` configuration approximately 48 hours after the initial triggers once most of the Windows 64-bit ones are complete for all versions.
+> [!NOTE]
+> Note that while the generated pipelines will include a configuration for `x32Windows` we should manually disable that before the triggers run to avoid those taking CPU time away from the x64 machines. The pipelines should be re-triggered with ONLY the `x32Windows` configuration approximately 48 hours after the initial triggers once most of the Windows 64-bit ones are complete for all versions.
 
 1. Jenkins "release trigger" job (e.g <https://ci.adoptium.net/job/build-scripts/job/utils/job/releaseTrigger_jdk17u/>) runs every hour in the release week to check if new GA tag has been detected in the adoptium's source code repo - the script run from the checks for the new release every 10 minutes five times (e.g <https://github.com/adoptium/jdk17u>) This excludes https://github.com/adoptium/aarch32-jdk8u
 2. If it finds new GA tag matches expected tag set in mirror-script repo, job triggers release-openjdk19-pipeline (e.g https://ci.adoptium.net/job/build-scripts/job/release-openjdk19-pipeline/) with parameters: `scmReference`.
