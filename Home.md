@@ -3,6 +3,7 @@ Welcome to the openjdk-build wiki!
 # General Information
 
 * [[Getting Started...]]
+* [[Temurin Release Guide]]
 * [Adoptium Agile Guidelines](https://github.com/adoptium/adoptium/wiki/Adoptium-Agile-Guidelines)
 * [[Other OpenJDK Build Efforts to integrate]]
 * [[Differences between Adopt OpenJDK binaries and Oracle JDK Binaries]]
