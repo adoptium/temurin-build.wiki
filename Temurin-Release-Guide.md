@@ -293,7 +293,7 @@ Once the openjdk pipeline has completed:
   - [temurin-build](https://github.com/adoptium/temurin-build) (for Adoptium build script)
   - [aqa-tests](https://github.com/adoptium/aqa-tests) ( for test issues)
   - [ci-jenkins-pipelines](https://github.com/adoptium/ci-jenkins-pipelines) (for jenkins pipelines specific issues)
-- Discuss failing tests with [Shelley Lambert](https://github.com/smlambert) or post on testing-aqavit Slack channel
+- Discuss failing tests with [Shelley Lambert](https://github.com/smlambert) or post on [#testing-aqavit](https://adoptium.slack.com/archives/C5219G28G) Slack channel
 - Once all AQA tests on all platforms and all JDK versions have been signed off, then nightly tests can be re-enabled. See the notes on "Disable nightly testing".
 
 2. Publish build results:
