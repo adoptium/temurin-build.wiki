@@ -211,32 +211,31 @@ It is recommended that we perform an auto trigger test on at least two of the re
 1. Determine the **"latest"** upstream OpenJDK tag for the dry-runs
 1. Get an Adoptium administrator to create the `-dryrun-ga` tag in the adoptium mirror, as in the following example:
 
-> [!NOTE]
-> The dryrun tag MUST be something that is sorted before `-ga`. Always use format: `-dryrun-ga`.
+   > **NOTE: The dryrun tag MUST be something that is sorted before `-ga`. Always use format: `-dryrun-ga`.**
 
-**For an OpenJDK UPDATE repository eg.jdk8u,jdk11u,jdk17u,jdk21u:**
+   **For an OpenJDK UPDATE repository eg.jdk8u,jdk11u,jdk17u,jdk21u:**
 
-```bash
-git clone git@github.com:adoptium/jdk17u.git
-cd jdk17u
-git tag -a "jdk-17.0.12-dryrun-ga" jdk-17.0.12+7^{} -m"YYYY.MM release dry run test"
-git push --tags origin master
-```
+   ```bash
+   git clone git@github.com:adoptium/jdk17u.git
+   cd jdk17u
+   git tag -a "jdk-17.0.12-dryrun-ga" jdk-17.0.12+7^{} -m"YYYY.MM release dry run test"
+   git push --tags origin master
+   ```
 
-**For the new release versions in the OpenJDK HEAD repository adoptium/jdk:**
+   **For the new release versions in the OpenJDK HEAD repository adoptium/jdk:**
 
-```bash
-git clone git@github.com:adoptium/jdk.git
-cd jdk
-git checkout jdk23   # Checkout version branch
-git tag -a "jdk-23-dryrun-ga" jdk-23+37^{} -m"YYYY.MM release dry run test"
-git push --tags origin jdk23
-```
+   ```bash
+   git clone git@github.com:adoptium/jdk.git
+   cd jdk
+   git checkout jdk23   # Checkout version branch
+   git tag -a "jdk-23-dryrun-ga" jdk-23+37^{} -m"YYYY.MM release dry run test"
+   git push --tags origin jdk23
+   ```
 
-7. Wait for the release trigger job to detect the tag (wait up to 10mins), e.g. [releaseTrigger_jdk17u](https://ci.adoptium.net/job/build-scripts/job/utils/job/releaseTrigger_jdk17u) (Note that the schedule for that job is only run on the release months, so may not work if you are keen and try to do this in the month before)
-8. The trial release pipeline job should now be running, eg: https://ci.adoptium.net/job/build-scripts/job/release-openjdk17-pipeline/
-9. Ensure the build, aqa-tests and jck tests are run and triaged successfully.
-10. Once you have verified that everything looks good, testenv.properties should be adjusted to remove "-dryrun" before the final release tags appear.
+1. Wait for the release trigger job to detect the tag (wait up to 10mins), e.g. [releaseTrigger_jdk17u](https://ci.adoptium.net/job/build-scripts/job/utils/job/releaseTrigger_jdk17u) (Note that the schedule for that job is only run on the release months, so may not work if you are keen and try to do this in the month before)
+1. The trial release pipeline job should now be running, eg: https://ci.adoptium.net/job/build-scripts/job/release-openjdk17-pipeline/
+1. Ensure the build, aqa-tests and jck tests are run and triaged successfully.
+1. Once you have verified that everything looks good, testenv.properties should be adjusted to remove "-dryrun" before the final release tags appear.
 
 If the tag in step 5 MUST NOT contain the +nn from the underlying tag.
 If you accidentally create a +nn-dryrun-ga then you will get this error from
