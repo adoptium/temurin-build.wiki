@@ -425,7 +425,7 @@ When this occurs, usually a Temurin committer will create the `jdk<version>u` up
 
 *New Adoptium mirror repository creation, for a new OpenJDK UPDATE version repository, by an Adoptium GitHub Admin:*
 
-1. Create a new empty repository adoptium/openjdk-jdkNNu
+1. Create a new empty repository `adoptium/jdkNNu`. This can be done with otterdog ([example pull request](https://github.com/adoptium/.eclipsefdn/blob/main/otterdog/adoptium.jsonnet#L576))
 2. Create a new mirror job using an existing job as a template eg.<https://ci.adoptium.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdk21u> to a new job <https://ci.adoptium.net/view/git-mirrors/job/git-mirrors/job/git-skara-jdkNNu>
 3. Update mirror job "Execute shell" to pass jdkNNu as parameter to bash ./skaraMirror.sh jdkNNu
 4. Run the new job twice, first one will fail due to empty repository, 2nd run should succeed.
