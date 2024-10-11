@@ -213,8 +213,8 @@ It is recommended that we perform an auto trigger test on at least two of the re
 5. Determine the **"latest"** upstream OpenJDK tag for the dry-runs
 6. Get an Adoptium administrator to create the `-dryrun-ga` tag in the adoptium mirror, as in the following example:
 
-<!-- markdownlint-disable-next-line MD036 -->
-**IMPORTANT: dryrun tag MUST be something that is sorted before `-ga`. Always use format: "-dryrun-ga"**
+> [!NOTE]
+> The dryrun tag MUST be something that is sorted before `-ga`. Always use format: `-dryrun-ga`.
 
 **For an OpenJDK UPDATE repository eg.jdk8u,jdk11u,jdk17u,jdk21u:**
 
