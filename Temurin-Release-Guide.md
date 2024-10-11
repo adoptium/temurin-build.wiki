@@ -199,18 +199,17 @@ jdk8armStep1["ReleaseChampion check once GA tag on jdk8 aarch32Linux is ready"] 
 It is recommended that we perform an auto trigger test on at least two of the release versions (suggest jdk8 and one other) to validate the trigger and build processes and the release pipeline:
 
 1. Decide on which versions will be running a "dryrun" (eg.say we choose 17.0.12 and 23).
-2. Update [releasePlan.cfg](https://github.com/adoptium/mirror-scripts/blob/master/releasePlan.cfg) with the correct version numbers for the release, adding -dryrun- to the dryrun versions eg:
+1. Update [releasePlan.cfg](https://github.com/adoptium/mirror-scripts/blob/master/releasePlan.cfg) with the correct version numbers for the release, adding -dryrun- to the dryrun versions eg:
+   - jdk8u422-ga
+   - jdk-21.0.24-ga
+   - jdk-17.0.12-dryrun-ga
+   - jdk-21.0.4-ga
+   - jdk-23-dryrun-ga
 
-- jdk8u422-ga
-- jdk-21.0.24-ga
-- jdk-17.0.12-dryrun-ga
-- jdk-21.0.4-ga
-- jdk-23-dryrun-ga)
-
-3. Ensure that the release branch of aqa_tests has been created for this release.
-4. Update [testenv/testenv.properties](https://github.com/adoptium/aqa-tests/blob/master/testenv/testenv.properties) in the **release branch** of aqa-tests to point to the same "-ga" or "-dryrun-ga" tags for the JDKnn_BRANCH properties.
-5. Determine the **"latest"** upstream OpenJDK tag for the dry-runs
-6. Get an Adoptium administrator to create the `-dryrun-ga` tag in the adoptium mirror, as in the following example:
+1. Ensure that the release branch of aqa_tests has been created for this release.
+1. Update [testenv/testenv.properties](https://github.com/adoptium/aqa-tests/blob/master/testenv/testenv.properties) in the **release branch** of aqa-tests to point to the same "-ga" or "-dryrun-ga" tags for the JDKnn_BRANCH properties.
+1. Determine the **"latest"** upstream OpenJDK tag for the dry-runs
+1. Get an Adoptium administrator to create the `-dryrun-ga` tag in the adoptium mirror, as in the following example:
 
 > [!NOTE]
 > The dryrun tag MUST be something that is sorted before `-ga`. Always use format: `-dryrun-ga`.
