@@ -42,7 +42,7 @@ During the week before release, the Release Champion makes changes in preparatio
 
 #### Branching message for build related repositories
 
-Post the below message to the #build & #release channels in Slack:
+Post the below message to the [#build](https://adoptium.slack.com/archives/C09NW3L2J) & [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channels in Slack:
 
 `In Preparation for next weeks release, I'm proposing to branch the following repositories, in order that this branch becomes the baseline for the release. Shout now if you need to get any PRs merged for the release, as today is the last day, the following repositories will be branched: ( temurin-build, ci-jenkins-pipelines, jenkins-helper).`
 
@@ -60,7 +60,7 @@ If anything needs to be merged into the new branch, it should typically be merge
 
 #### Code Freeze message
 
-Paste the below message into the #release channel in Slack:
+Paste the below message into the [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channel in Slack:
 
 With under a week to go until releases, we are entering a lockdown period for the `master` branches in the following repositories: github-release-scripts, containers, installer, and mirror-scripts. The temurin-build, ci-jenkins-pipelines and jenkins-helper master branches are still open for work, however the release branch will be under code-freeze management.
 
@@ -73,7 +73,7 @@ If you need to submit a pr for any of these repos during this period, you should
 
 Only include "critical" fixes (i.e. those which will otherwise cause a build break or other problem which will prevent shipping the release builds).
 This stops last minute changes going in, which may destabilise things. "installer" repo might have exception due to the fact it requires new version of build.
-If a change has to go in during this "lockdown" period it should be done by posting a comment saying "Requesting approval to merge during the lockdown period. Please thumbs up the comment to approve" in Slack release channel.
+If a change has to go in during this "lockdown" period it should be done by posting a comment saying "Requesting approval to merge during the lockdown period. Please thumbs up the comment to approve" in Slack [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channel.
 If two committers into the repository express approval then the change can be merged during the lockdown period.
 
 #### Enable code-freeze on the build repositories
@@ -361,7 +361,7 @@ Once the PRs to change those files have been merged, the [adoptium-packages-linu
 
 7. Publicise the Temurin release:
 
-- Via slack on the Adoptium #release channel
+- Via slack on the Adoptium [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channel
 - Find someone with the appropriate authority (Carmen, George, Martijn, Shelley, Stewart, Tim) to post a tweet about the new release from the Adoptium twitter account
 
 ### Post Release Tasks
