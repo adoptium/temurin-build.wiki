@@ -22,13 +22,14 @@ Don't be scared off by this document! If you already understand the stuff in th
 
 ## OpenJDK Quarterly/New Release Process
 
-- Wait for Red Hat/Oracle to push the GA code to GitHub and announce availability:
-  - jdk8u : <https://github.com/openjdk/jdk8u>
-    - Announce: <https://mail.openjdk.java.net/pipermail/jdk8u-dev/>
-  - jdk11u and later:
-    - Announce: <https://mail.openjdk.java.net/pipermail/jdk-updates-dev/>
-  - jdkXX: <https://github.com/openjdk/jdkXX/>
-    - Announce: <https://mail.openjdk.java.net/pipermail/jdk-dev/>
+Wait for Red Hat/Oracle to push the GA code to GitHub and announce availability:
+
+| JDK Version   | GitHub Repository                          | Announcement Link                                               |
+|---------------|--------------------------------------------|-----------------------------------------------------------------|
+| jdk8u         | `https://github.com/openjdk/jdk8u`  | https://mail.openjdk.java.net/pipermail/jdk8u-dev  |
+| jdk11u and later | `https://github.com/openjdk/jdk11u` |https://mail.openjdk.java.net/pipermail/jdk-updates-dev |
+| jdkXX         | `https://github.com/openjdk/jdkXX` | https://mail.openjdk.java.net/pipermail/jdk-dev   |
+
 
 ### Lockdown period
 
