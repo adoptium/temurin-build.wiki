@@ -99,19 +99,19 @@ release branch:
 
 #### Release pipelines and jobs need to be re-generated with new tags by the Release Champion:
 
-- run [release-pipeline-generator](https://ci.adoptium.net/job/build-scripts/job/utils/job/release-pipeline-generator) with correct value:
-  1. `releaseTag` is the branch on `ci-jenkins-pipeline` and `temurin-build` git repo.
-  2. `helperTag` is the branch on `jenkins-helper` repo.
-  3. `aqaTag` is the branch on `aqa-tests` repo, in form of `vX.Y.Z-release` and usually the [latest stable release](https://github.com/adoptium/aqa-tests/releases)
-- ensure release-openjdkXX-pipeline in <https://ci.adoptium.net/job/build-scripts> are properly generated for the first time or updated:
-  1. jdk8 aarch32Linux shares the same pipeline `release-openjdk8-pipeline` with other jdk8 targets, therefore, only one release pipeline for jdk8
-  2. `targetConfigurations` should only include what we officially release for temurin.
-  3. `buildReference` and `ciReference` should have the value of `releaseTag` used when we generate pipeline.
-  4. `helperReference` should have the same value of `helperTag` used when we generate pipeline.
-- ensure downstream build jobs in <https://ci.adoptium.net/job/build-scripts/job/jobs/job/release/job/jobs/jdkXXu/> are created or updated
-  1. `BUILD_CONFIGURATION.USE_ADOPT_SHELL_SCRIPTS` is set to `true`
-  2. `DEFAULTS_JSON.repository.build_branch`, `ADOPT_DEFAULTS_JSON.repository.build_branch`, `DEFAULTS_JSON.repository.pipeline_branch` and `ADOPT_DEFAULTS_JSON.repository.pipeline_branch` should get correct release branch name as `releaseTag`
-  3. `DEFAULTS_JSON.repository.helper_ref` and `ADOPT_DEFAULTS_JSON.repository.helpe_ref` should get correct release branch name as `helperTag`
+1. Run the [release-pipeline-generator](https://ci.adoptium.net/job/build-scripts/job/utils/job/release-pipeline-generator) with correct values:
+   - `releaseTag` is the branch on `ci-jenkins-pipeline` and `temurin-build` git repo.
+   - `helperTag` is the branch on `jenkins-helper` repo.
+   - `aqaTag` is the branch on `aqa-tests` repo, in form of `vX.Y.Z-release` and usually the [latest stable release](https://github.com/adoptium/aqa-tests/releases)
+1. Ensure release-openjdkXX-pipeline in <https://ci.adoptium.net/job/build-scripts> are properly generated for the first time or updated:
+   - jdk8 aarch32Linux shares the same pipeline `release-openjdk8-pipeline` with other jdk8 targets, therefore, only one release pipeline for jdk8
+   - `targetConfigurations` should only include what we officially release for temurin.
+   - `buildReference` and `ciReference` should have the value of `releaseTag` used when we generate pipeline.
+   - `helperReference` should have the same value of `helperTag` used when we generate pipeline.
+1. Ensure downstream build jobs in <https://ci.adoptium.net/job/build-scripts/job/jobs/job/release/job/jobs/jdkXXu/> are created or updated
+   - `BUILD_CONFIGURATION.USE_ADOPT_SHELL_SCRIPTS` is set to `true`
+   - `DEFAULTS_JSON.repository.build_branch`, `ADOPT_DEFAULTS_JSON.repository.build_branch`, `DEFAULTS_JSON.repository.pipeline_branch` and `ADOPT_DEFAULTS_JSON.repository.pipeline_branch` should get correct release branch name as `releaseTag`
+   - `DEFAULTS_JSON.repository.helper_ref` and `ADOPT_DEFAULTS_JSON.repository.helpe_ref` should get correct release branch name as `helperTag`
 
 <details>
 <summary>FLOW CHART OF THE PIPELINE GENERATOR PROCESS</summary>
