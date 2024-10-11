@@ -68,7 +68,7 @@ Paste the below message into the [#release](https://adoptium.slack.com/archives/
 With under a week to go until releases, we are entering a lockdown period for the `master` branches in the following repositories: github-release-scripts, containers, installer, and mirror-scripts. The temurin-build, ci-jenkins-pipelines and jenkins-helper master branches are still open for work, however the release branch will be under code-freeze management
 ```
 
-If you need to submit a pull request  for any of these repos during this period, you should utilise the code-freeze bot which the release manager should have already enabled.
+If you need to submit a pull request  for any of these repos during this period, you should utilise the code-freeze bot which the release manager should have already enabled. If not follow [these steps](#enable-code-freeze-on-the-build-repositories) to enable the code-freeze bot.
 
 > [!NOTE]
 > Only include "critical" fixes (i.e. those which will otherwise cause a build break or other problem which will prevent shipping the release builds).
