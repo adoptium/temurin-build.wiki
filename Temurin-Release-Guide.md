@@ -236,9 +236,10 @@ It is recommended that we perform an auto trigger test on at least two of the re
 1. Ensure the build, aqa-tests and jck tests are run and triaged successfully.
 1. Once you have verified that everything looks good, testenv.properties should be adjusted to remove "-dryrun" before the final release tags appear.
 
-If the tag in step 5 MUST NOT contain the +nn from the underlying tag.
-If you accidentally create a +nn-dryrun-ga then you will get this error from
-openjdk_pipeline.groovy:
+> [!IMPORTANT]  
+> The tag in step 5 MUST NOT contain the `+nn` from the underlying tag.
+> If you accidentally create a +nn-dryrun-ga then you will get this error from
+`openjdk_pipeline.groovy`:
 
 `[INFO] Resolved jdk-17.0.11-dryrun-ga to upstream build tag jdk-17.0.11+6jdk-17.0.11+6-dryrun-ga`
 `[ERROR] scmReference does not match with any JDK branch in testenv.properties in aqa-tests release branch. Please update aqa-tests v1.0.1-release release branch. Set the current build result to FAILURE!`
