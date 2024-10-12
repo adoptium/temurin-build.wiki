@@ -72,7 +72,7 @@ If you need to submit a pull request  for any of these repos during this period,
 > Only include "critical" fixes (i.e. those which will otherwise cause a build break or other problem which will prevent shipping the release builds).
 > This stops last minute changes going in, which may destabilise things. "installer" repo might have exception due to the fact it requires new version of build.
 
-1. When a pull request has been raised, the code-freeze bot will automatically add a merging block by by requesting changes.
+1. When a pull request has been raised, the code-freeze bot will automatically add a merging block by requesting changes.
 1. Once the pull request is ready to be merged, trigger the bot by typing `/merge` in the pull request as a comment. Anyone can do this although it's recommended that only the author or a PMC member trigger this flow.
 1. The bot will then automatically add a message in the [#release](https://adoptium.slack.com/archives/CLCFNV2JG) channel prompting PMC members to approve the mid-release merge.
 1. PMC members will be able to approve this by typing `/approve` in the pull request as a comment.
