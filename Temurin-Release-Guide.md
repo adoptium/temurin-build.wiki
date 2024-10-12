@@ -84,18 +84,17 @@ In order to enable the code freeze GitHub you need to change the line `if: githu
 
 Affected repositories:
 
-master branch:
+| Branch      | Repository                 | URL                                                                                     |
+|-------------|----------------------------|-----------------------------------------------------------------------------------------|
+| **master**  | github-release-scripts      | https://github.com/adoptium/github-release-scripts            |
+|             | containers                  | https://github.com/adoptium/containers                                    |
+|             | installer                   | https://github.com/adoptium/installer                                      |
+|             | mirror-script               | https://github.com/adoptium/mirror-scripts                             |
+| **release** | temurin-build               | https://github.com/adoptium/temurin-build                              |
+|             | ci-jenkins-pipelines        | https://github.com/adoptium/ci-jenkins-pipelines                |
+|             | jenkins-helper              | https://github.com/adoptium/jenkins-helper                            |
 
-- github-release-scripts <https://github.com/adoptium/github-release-scripts>
-- containers <https://github.com/adoptium/containers>
-- installer <https://github.com/adoptium/installer>
-- mirror-script <https://github.com/adoptium/mirror-scripts>
 
-release branch:
-
-- temurin-build <https://github.com/adoptium/temurin-build>
-- ci-jenkins-pipelines <https://github.com/adoptium/ci-jenkins-pipelines>
-- jenkins-helper <https://github.com/adoptium/jenkins-helper>
 
 #### Release pipelines and jobs need to be re-generated with new tags by the Release Champion:
 
