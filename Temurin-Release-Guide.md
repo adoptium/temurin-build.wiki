@@ -252,27 +252,27 @@ Deleting the tag will not fix the problem as it will have been cached on the jen
 Here are the old manual steps:
 
 1. Ensure that the [appropriate mirror job](https://ci.adoptium.net/view/git-mirrors/job/git-mirrors/job/adoptium/) has completed and that the corresponding repository at <https://github.com/adoptium/jdkXX> has successfully received the tag for the level you are about to build. If there are any conflicts they can be resolved on the machine where it failed if you have access to the private `adoptium_temurin_bot_ssh_key.gpg` key, or ask someone( e.g @gdams or @andrew-m-leonard) with push access to the repositories to manually run the mirror job and resolve the conflicts.
-2. Run OpenJDK pipeline build and test release:
+1. Run OpenJDK pipeline build and test release:
 
-- Job: <https://ci.adoptium.net/job/build-scripts/job/openjdk8-pipeline/build> (Switch `openjdk8` for your version number)
-- `targetConfigurations`:
-  - only keep temurin variants
-  - make sure windows aarch64 is not presented (as this is written, it is not officially supported yet)
-- `releaseType: Release`
-- `adoptBuildNumber`: Leave blank unless you are doing a point release in which case it should be a number starting at `1` for the first point release.
-- `additionalConfigureArgs`:
-  - For JDK8, no need change default value. It automatically adds`--with-milestone=fcs` in `build.sh`.
-  - For JDK11+ use `--without-version-pre --without-version-opt` (for EA releases use: `--with-version-pre=ea --without-version-opt`)
-- `scmReference`: One of the following:
-  - For jdk8 aarch32Linux, the tag usually takes the form `jdk8u322-b04-aarch32-xxxxxxxx`
-  - For the rest, it's the same tag suffixed with `_adopt` e.g. `jdk-17.0.2+9_adopt`
-- `buildReference`:  tag or the ongoing release on temurin-build repo
-- `ciReference`: tag or the ongoing release on ci-jenkins-pipeline repo
-- `helperReference`: tag for the ongoing release on jenkins-helper repo
-- `overridePublishName`: only for jdk8 aarch32Linux, to set to the actual OpenJDK tag (`jdk8u322-b04`)
-- `aqaReference` should be set to the appropriate branch of the `aqa-tests` repository which is appropriate for this release. Generally of the form `vX.Y.Z-release`
-- `enableTests`: tick
-- Click "Build" button !!!
+   - Job: <https://ci.adoptium.net/job/build-scripts/job/openjdk8-pipeline/build> (Switch `openjdk8` for your version number)
+   - `targetConfigurations`:
+     - only keep temurin variants
+     - make sure windows aarch64 is not presented (as this is written, it is not officially supported yet)
+   - `releaseType: Release`
+   - `adoptBuildNumber`: Leave blank unless you are doing a point release in which case it should be a number starting at `1` for the first point release.
+   - `additionalConfigureArgs`:
+     - For JDK8, no need change default value. It automatically adds`--with-milestone=fcs` in `build.sh`.
+     - For JDK11+ use `--without-version-pre --without-version-opt` (for EA releases use: `--with-version-pre=ea --without-version-opt`)
+   - `scmReference`: One of the following:
+     - For jdk8 aarch32Linux, the tag usually takes the form `jdk8u322-b04-aarch32-xxxxxxxx`
+     - For the rest, it's the same tag suffixed with `_adopt` e.g. `jdk-17.0.2+9_adopt`
+   - `buildReference`:  tag or the ongoing release on temurin-build repo
+   - `ciReference`: tag or the ongoing release on ci-jenkins-pipeline repo
+   - `helperReference`: tag for the ongoing release on jenkins-helper repo
+   - `overridePublishName`: only for jdk8 aarch32Linux, to set to the actual OpenJDK tag (`jdk8u322-b04`)
+   - `aqaReference` should be set to the appropriate branch of the `aqa-tests` repository which is appropriate for this release. Generally of the form `vX.Y.Z-release`
+   - `enableTests`: tick
+   - Click "Build" button !!!
 
 </details>
 
