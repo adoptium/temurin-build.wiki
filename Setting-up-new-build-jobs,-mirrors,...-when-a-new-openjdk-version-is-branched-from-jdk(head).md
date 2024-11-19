@@ -98,6 +98,12 @@ This can also be done manually by running the script after cloning https://githu
   newBinaryRepo('temurin24-binaries') {},
 ```
 
+## Update TRSS configuration to add the new version build pipelines
+
+1. Contact the TRSS owner (Shelley Lambert), to update the TRSS configuration to add the following new build pipelines:
+  - openjdkNN-pipeline
+  - release-openjdkNN-pipeline
+
 ## If jdk(head) has branched to next jdk version (a non-`u` release) generate new jdk(head) build jobs
 1. Create the new jdkNN head pipeline config, eg:https://github.com/adoptium/ci-jenkins-pipelines/pull/859/files
   - Create jdkNN.groovy
