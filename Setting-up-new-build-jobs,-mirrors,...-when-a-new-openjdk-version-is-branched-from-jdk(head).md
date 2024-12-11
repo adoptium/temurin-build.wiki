@@ -114,7 +114,12 @@ This can also be done manually by running the script after cloning https://githu
 2. Update JAVA_VERSION in build job generator https://ci.adoptium.net/job/build-scripts/job/utils/job/pipeline_jobs_generator_jdk/ to the new jdk version
 3. Run the updated pipeline_jobs_generator_jdk
 4. Run the build-pipeline-generator to generate the openjdkNN-pipeline
-5. Repeat for the evaluation_pipeline_jobs_generator as well.
+5. Repeat for the evaluation_pipeline_jobs_generator as well:
+  - Update JAVA_VERSION in evaluation-pipeline_jobs_generator_jdk to new jdk version
+  - Run the updated evaluation-pipeline_jobs_generator_jdk
+6. For the previous jdkNN head version create the pipeline(& evaluation-)_jobs_generator_jdk(NN-1)
+  - Create a new job based on the "pipeline_jobs_generator_jdk" called "pipeline_jobs_generator_jdk(NN-1)", and change the JAVA_VERSION to "jdk(NN-1)"
+  - Create a new job based on the "evaluation-pipeline_jobs_generator_jdk" called "evaluation-pipeline_jobs_generator_jdk(NN-1)", and change the JAVA_VERSION to "jdk(NN-1)"
 
 ## Create pipeline_jobs_generator_jdkNN[u] job and configuration
 1. For `u` version, jdkNN->jdkNNu, create the jdkNNu pipeline job configuration: https://github.com/adoptium/ci-jenkins-pipelines/tree/master/pipelines/jobs/configurations, using the previous jdkNN version file contents as a basis:
