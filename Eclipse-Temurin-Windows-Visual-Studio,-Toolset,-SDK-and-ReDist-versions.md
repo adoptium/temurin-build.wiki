@@ -3,14 +3,14 @@ This document list the Eclipse Temurin Windows Visual Studio, Toolset, SDK and R
 ## Visual Studio Compiler Toolset
 
 * Current
-- jdk-17.0.17+, jdk-21.0.9+, jdk-25.0.1+
-  - VS2022 LTSC 17.12.12 containing Toolset 14.42.34433
-- jdk8, jdk-11
-  - VS2022 LTSC 17.7.3 containing Toolset 14.37.32822
+  - jdk-17.0.17+, jdk-21.0.9+, jdk-25.0.1+
+    - VS2022 LTSC 17.12.12 containing Toolset 14.42.34433
+  - jdk8, jdk-11
+    - VS2022 LTSC 17.7.3 containing Toolset 14.37.32822
 
 * History
-- (Up to)jdk-17.0.16, (Up to)jdk-21.0.8, jdk-25.0.0
-  - VS2022 LTSC 17.7.3 containing Toolset 14.37.32822
+  - (Up to)jdk-17.0.16, (Up to)jdk-21.0.8, jdk-25.0.0
+    - VS2022 LTSC 17.7.3 containing Toolset 14.37.32822
 
 
 ## Windows ReDist DLL "DevKit"
