@@ -26,4 +26,6 @@ This document lists the Eclipse Temurin Windows Visual Studio, Toolset, SDK and 
 
  `vs_BuildTools.exe --nocache --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --includeOptional --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Tools.ARM64 --add Microsoft.VisualStudio.Component.VC.ATL.ARM64 --add Microsoft.VisualStudio.Component.VC.MFC.ARM64`
 * Windows SDK Downloads : https://developer.microsoft.com/en-us/windows/downloads/windows-sdk
+* Doc on how to create ReDist DLLs "DevKit" : https://github.com/adoptium/temurin-build/blob/master/docs/CreateWindowsReDistDevKit.md
+
  
