@@ -1,4 +1,4 @@
-This document list the Eclipse Temurin Windows Visual Studio, Toolset, SDK and ReDist versions used for specific releases:
+This document lists the Eclipse Temurin Windows Visual Studio, Toolset, SDK and ReDist versions used for specific releases:
 
 ## Visual Studio Compiler Toolset
 
