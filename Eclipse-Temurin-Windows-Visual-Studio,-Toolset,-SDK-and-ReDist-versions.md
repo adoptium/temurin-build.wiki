@@ -16,7 +16,7 @@ This document lists the Eclipse Temurin Windows Visual Studio, Toolset, SDK and 
 ## Windows ReDist DLL "DevKit" (Introduced Oct'2024)
 
 * Current
-  - "runtime" DLLs (msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll) from [Visual Studio 2022 version 17.10.3](https://download.visualstudio.microsoft.com/download/pr/165d4174-7d65-4baa-83d5-4652a3e56211/a49591fd4681fe829011c6d55c189fdefae51a7e1a86be1ac11f43a1a52d9ad7/vs_BuildTools.exe) (Toolset: 14.40.33807)
+  - "runtime" DLLs (msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll) from [Visual Studio 2022 version 17.10.3](https://download.visualstudio.microsoft.com/download/pr/165d4174-7d65-4baa-83d5-4652a3e56211/a49591fd4681fe829011c6d55c189fdefae51a7e1a86be1ac11f43a1a52d9ad7/vs_BuildTools.exe) containing Toolset 14.40.33807
   - "UCRT" DLLs from [Windows 11 SDK 10.0.26100.1742](https://go.microsoft.com/fwlink/?linkid=2286561)
 
 ## For reference:
