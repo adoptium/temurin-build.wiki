@@ -9,7 +9,7 @@ Welcome to the openjdk-build wiki!
 * [[Differences between Adopt OpenJDK binaries and Oracle JDK Binaries]]
 * [[CPU and/or PSU Levels we build to]]
 * [[A Conversation about versions and setting them in build configuration]]
-* [[Eclipse-Temurin-Windows-Visual-Studio,-Toolset,-SDK-and-ReDist-versions]]
+* [[Eclipse Temurin Windows Visual Studio, Toolset, SDK and ReDist versions]]
 
 # Work In Progress (WIP) Documents:
 
