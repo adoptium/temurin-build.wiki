@@ -1,7 +1,7 @@
 The current Windows Visual Studio 2022 compiler toolchain for building Temurin jdk-21+ is 'Visual Studio 2022 LTSC 17.12.12'. ([current version info](https://github.com/adoptium/temurin-build/wiki/Eclipse-Temurin-Windows-Visual-Studio,-Toolset,-SDK-and-ReDist-versions#visual-studio-compiler-toolset)).
 
 As part of preparing for a "Temurin reproducible verification", you will need a clean Windows x64 machine, and follow these instructions to install the required current Windows Visual Studio 2022 compiler toolchain : 
-1. Uninstall any existing Microsoft Visual Studio components from your build machine, including: VS2022(or any other versions), SDK, Re-Dist DLL packages.
+1. Uninstall any existing Microsoft Visual Studio components from your build machine, including: VS20xx(or any other versions), Microsoft Visual Studio Installer, Microsoft C++ <year..year> Redistributables, Windows Software Development Kit and Windows SDK Addon.
 2. Download "Build Tools" installer from Microsoft for version 'Visual Studio 2022 LTSC 17.12.12' : 
 ```
 curl -LO https://download.visualstudio.microsoft.com/download/pr/8eb6bd5d-4ec9-4328-a0e7-f59e7e51fdca/9b748c66ba6a2b22f346cc113f354ded3b202b53a109fff93111167741acb6c1/vs_BuildTools.exe
