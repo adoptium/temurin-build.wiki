@@ -11,3 +11,4 @@ curl -LO https://download.visualstudio.microsoft.com/download/pr/8eb6bd5d-4ec9-4
 .\vs_BuildTools.exe --nocache --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --includeOptional --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Tools.ARM64 --add Microsoft.VisualStudio.Component.VC.ATL.ARM64 --add Microsoft.VisualStudio.Component.VC.MFC.ARM64
 ```
 4. Allow the Build Tools installer to download the necessary packages from Microsoft and install, this may take some time..
+5. Having completed this installation the Windows machine is now setup for performing future "Temurin reproducible verifications" that are using this version of the VS2022 toolchain.
