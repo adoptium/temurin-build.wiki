@@ -21,7 +21,7 @@ git clone https://github.com/adoptium/temurin-build.git
 JDK_URL: "https://api.adoptium.net/v3/binary/version/jdk-25.0.2+10/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
 SBOM_URL: "https://api.adoptium.net/v3/binary/version/jdk-25.0.2+10/windows/x64/sbom/hotspot/normal/eclipse?project=jdk"
 ```
-7. Obtain either the REDIST_DEVKIT_URL or location of your securely created Windows ReDist DLL DevKit zip file, or the fill path to its location if local to your machine.
+7. Obtain either the REDIST_DEVKIT_URL or location of your securely created Windows ReDist DLL DevKit zip file, or the full file path to its location if local to your machine.
 8. Run the temurin-build "windows_repro_build_compare.sh" script to verify the build is 100% reproducible, specifying the required option values determined above : 
 ```
 cd temurin-build/blob/master/tooling/reproducible
