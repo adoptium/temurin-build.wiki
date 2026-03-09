@@ -1,4 +1,4 @@
-The current Windows ReDist "DevKit" DLL package is [vs2022_redist_14.40.33807_10.0.26100.1742](https://github.com/adoptium/devkit-binaries/releases/tag/vs2022_redist_14.40.33807_10.0.26100.1742)
+The current Windows ReDist "DevKit" DLL package is [vs2022_redist_14.40.33807_10.0.26100.1742](https://github.com/adoptium/devkit-binaries/releases/tag/vs2022_redist_14.40.33807_10.0.26100.1742) (Ref: [current version info](https://github.com/adoptium/temurin-build/wiki/Eclipse-Temurin-Windows-Visual-Studio,-Toolset,-SDK-and-ReDist-versions#windows-redist-dll-devkit-introduced-oct2024))
 
 This consists of gathering the ReDist DLLs from the following environment (Note: The VS2022 version is different to the current VS2022 toolchain being used):
 - Visual Studio 2022 version 17.10.3 (Toolset: 14.40.33807)
