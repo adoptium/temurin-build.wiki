@@ -7,7 +7,7 @@ This consists of gathering the ReDist DLLs from the following environment (Note:
 As part of preparing for a "Temurin reproducible verification", as a one off task, you must securely build the equivalent Adoptium Windows DevKit from securely downloaded Microsoft components. Once this Windows DevKit is created, it can be stored in your organisation, and re-used for performing any "Temurin reproducible verifications", which are based on this same Adoptium Windows DevKit release version ([vs2022_redist_14.40.33807_10.0.26100.1742](https://github.com/adoptium/devkit-binaries/releases/tag/vs2022_redist_14.40.33807_10.0.26100.1742)).
 
 To create a secure copy of the current Adoptium Windows DevKit, the following is the exact steps based on the [instructions](https://github.com/adoptium/temurin-build/blob/master/docs/CreateWindowsReDistDevKit.md) : 
-1. Uninstall any existing Microsoft Visual Studio components from your build machine, including: VS2022(or any other versions), SDK, Re-Dist DLL packages.
+1. Uninstall any existing Microsoft Visual Studio components from your build machine, including: VS20xx(or any other versions), Microsoft Visual Studio Installer, Microsoft C++ <year..year> Redistributables, Windows Software Development Kit and Windows SDK Addon.
 2. Download "Build Tools VS2022 LTSC 17.10.3" : https://download.visualstudio.microsoft.com/download/pr/165d4174-7d65-4baa-83d5-4652a3e56211/a49591fd4681fe829011c6d55c189fdefae51a7e1a86be1ac11f43a1a52d9ad7/vs_BuildTools.exe
 3. Install by running : 
 ```
