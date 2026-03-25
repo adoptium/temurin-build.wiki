@@ -2,7 +2,7 @@
 
 * Summary of current Temurin Windows toolchain and DevKit versions [[Eclipse Temurin Windows Visual Studio, Toolset, SDK and ReDist versions]]
 * [[Step‐by‐step: Temurin reproducible verification instructions for Windows x64]]
-* Diagnosing verification problems or failures: TBD
+* Diagnosing Windows verification problems or failures: TBD
 
 ## Reporting Reproducible Verification Problems or Failures
 
