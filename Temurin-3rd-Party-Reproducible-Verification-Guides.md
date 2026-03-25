@@ -1,5 +1,7 @@
-# Windows x64 Guide
+## Windows x64 Guide
+
 * [[Temurin reproducible verification instructions for Windows x64]]
+
 
 ### Reference Reproducible Build Setup Docs
 
