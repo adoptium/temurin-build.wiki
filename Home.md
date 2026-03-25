@@ -13,9 +13,9 @@ Welcome to the openjdk-build wiki!
 
 # Temurin 3rd Party Reproducible Verification Guides
 
-* [[Temurin reproducible verification instructions for building current Windows ReDist DevKit DLL package]]
-* [[Temurin reproducible verification instructions for setting up a new Windows machine with the current required VS2022 toolchain]]
 * [[Temurin reproducible verification instructions for Windows x64]]
+  * [[Temurin reproducible verification instructions for building current Windows ReDist DevKit DLL package]]
+  * [[Temurin reproducible verification instructions for setting up a new Windows machine with the current required VS2022 toolchain]]
 
 # Work In Progress (WIP) Documents:
 
