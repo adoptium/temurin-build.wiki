@@ -8,4 +8,4 @@
 
 * **Windows** : 
   * [[Temurin reproducible verification instructions for building current Windows ReDist DevKit DLL package (vs2022_redist_14.40.33807_10.0.26100.1742)]]
-  * [[Temurin reproducible verification instructions for setting up a new Windows machine with the current required VS2022 toolchain]]
+  * [[Temurin reproducible verification instructions for setting up a new Windows machine with the current required VS2022 toolchain (Visual Studio 2022 LTSC 17.12.12)]]
