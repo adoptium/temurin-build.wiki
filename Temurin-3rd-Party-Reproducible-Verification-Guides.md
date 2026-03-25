@@ -1,7 +1,7 @@
 ## Windows x64 Guide
 
 * Summary of current Temurin Windows toolchain and DevKit versions [[Eclipse Temurin Windows Visual Studio, Toolset, SDK and ReDist versions]]
-* [[Step‐by‐step:-Temurin-reproducible-verification-instructions-for-Windows-x64]]
+* [[Step‐by‐step: Temurin reproducible verification instructions for Windows x64]]
 
 
 ### Reference Reproducible Build Setup Docs
