@@ -15,8 +15,6 @@ Welcome to the openjdk-build wiki!
 
 * [[Temurin reproducible verification instructions for Windows x64]]
 
-***
-
 ### Reference Reproducible Build Setup Docs
 
 * [[Temurin reproducible verification instructions for building current Windows ReDist DevKit DLL package]]
