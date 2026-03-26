@@ -54,3 +54,6 @@ echo "ADOPTIUM_DEVKIT_RELEASE=vs2022_redist_14.40.33807_10.0.26100.1742" > win_d
 cd win_devkit
 zip -r vs2022_redist_14.40.33807_10.0.26100.1742.zip *
 ```
+11. Having completed the creation of the Windows "ReDist" DLL DevKit you can now archive this zip file for all your future "Temurin Verification Builds", as this "DevKit" is unlikely to change for quite some time.
+12. I suggest completely "Uninstalling" the VS2022 you have just installed, as this is a different version to that required for your "Temurin Verification Builds".
+
