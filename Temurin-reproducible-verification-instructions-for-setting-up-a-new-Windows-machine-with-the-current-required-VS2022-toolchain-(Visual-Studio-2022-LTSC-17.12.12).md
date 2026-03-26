@@ -14,6 +14,7 @@ As part of preparing for a "Temurin reproducible verification", you will need a 
 2. Download "Build Tools" installer from Microsoft for version 'Visual Studio 2022 LTSC 17.12.12' : 
 ```
 curl -LO https://download.visualstudio.microsoft.com/download/pr/8eb6bd5d-4ec9-4328-a0e7-f59e7e51fdca/9b748c66ba6a2b22f346cc113f354ded3b202b53a109fff93111167741acb6c1/vs_BuildTools.exe
+chmod +x vs_BuildTools.exe
 ```
 3. Run the "Build Tools" installer interactively using the command : 
 ```
