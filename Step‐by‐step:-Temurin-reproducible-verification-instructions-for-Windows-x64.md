@@ -26,7 +26,7 @@ SBOM_URL: "https://api.adoptium.net/v3/binary/version/jdk-25.0.2+10/windows/x64/
 ```
 cd temurin-build/blob/master/tooling/reproducible
 mkdir report
-bash ./windows_repro_build_compare.sh --sbom-url [SBOM_URL] --jdk-url [JDK_URL] --report-dir report --user-devkit-location [REDIST_DEVKIT_URL|LOCATION] --attestation-verify
+bash ./windows_repro_build_compare.sh --sbom-url [SBOM_URL] --jdk-url [JDK_URL] --report-dir report --user-devkit-location [REDIST_DEVKIT_URL|LOCATION] --reproducible-verification
 ```
 9. If all is successful, the script should report the Temurin reproducible verification is 100% identical.
 
